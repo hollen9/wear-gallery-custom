@@ -50,6 +50,9 @@ class DigitalPainter(
     private val elementsOnly: Boolean = false
 ) : Painter(context, capacity, observeConfig), ITimeHolder {
 
+    /** Overlay instances never load (or animate) a second background copy. */
+    override val drawsBackground: Boolean get() = drawBackgroundEnabled
+
     private val tagParser = TagParser(this)
 
     private val paint = TextPaint().apply {

@@ -10,7 +10,7 @@ Bản gốc gặp lỗi trên Wear OS mới: hình nền biến mất và màu c
 
 ## Thay đổi
 
-- **Sửa AOD**: giữ hình nền và màu từng phần tử ở ambient; độ sáng nền AOD chỉnh được (10%–100%); chống lưu ảnh; giây tự ẩn ở ambient
+- **Sửa AOD**: giữ hình nền và màu từng phần tử ở ambient; độ sáng nền AOD chỉnh được (10%–100%); chống lưu ảnh; giây tự ẩn ở ambient; hỗ trợ nền động GIF/APNG/WebP, tùy chọn đóng băng ở AOD để tiết kiệm pin (mặc định bật)
 - **Trình chỉnh sửa đa phần tử**: kéo nhiều phần tử đến vị trí bất kỳ; giờ (giờ:phút / kèm giây), ngày, tháng/ngày, thứ, đếm ngược, báo thức tiếp theo, pin, thời tiết, nhịp tim, bước chân, thông tin complication; màu, font, kích thước, vị trí, hiển thị ambient cho từng phần tử
 - **Tùy chỉnh analog**: màu, độ dày (nhập px), hình đầu kim giờ/phút/giây (tròn/vuông/nhọn); bật tắt kim giây và vạch chia; màu, kiểu vạch (đường/chấm/số), độ dài/dày, font số; chồng phần tử thông tin lên mặt analog
 - **Tương thích**: sửa quyền media và crash chọn hình nền; quét thư viện Pictures/WearGallery; bản debug dùng hậu tố `.custom` để cùng tồn tại với bản gốc

@@ -18,6 +18,12 @@
         app:title="@string/wf_aod_brightness"
         app:useSimpleSummaryProvider="true" />
 
+    <SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:key="watchface_animated_aod_freeze"
+        app:summary="@string/wf_animated_aod_freeze_summary"
+        app:title="@string/wf_animated_aod_freeze" />
+
     <Preference
         app:icon="@drawable/ic_pref_wf_image"
         app:key="preference_watchface_image"

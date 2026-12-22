@@ -2,6 +2,8 @@
 <resources>
     <string name="wf_app_name_custom">腕間圖庫 Custom</string>
     <string name="wf_aod_brightness">AOD 背景亮度</string>
+    <string name="wf_animated_aod_freeze">AOD 凍結動畫省電</string>
+    <string name="wf_animated_aod_freeze_summary">GIF／APNG 背景在 AOD 暫停播放以省電</string>
     <string name="wf_elements_editor">錶面元件</string>
     <string name="wf_elements_drag_hint">拖曳元件即可移動</string>
     <string name="wf_preview_aod">預覽 AOD</string>

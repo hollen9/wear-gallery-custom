@@ -10,7 +10,7 @@ The original app breaks on newer Wear OS: the background image disappears and cu
 
 ## Changes
 
-- **AOD fixes**: background image and per-element colors are kept in ambient mode; adjustable AOD background brightness (10%–100%); burn-in care (alpha cap, per-minute pixel shift); seconds are hidden in ambient so they do not freeze
+- **AOD fixes**: background image and per-element colors are kept in ambient mode; adjustable AOD background brightness (10%–100%); burn-in care (alpha cap, per-minute pixel shift); seconds are hidden in ambient so they do not freeze; animated GIF/APNG/WebP watch-face backgrounds with optional AOD freeze to save power (on by default)
 - **Multi-element face editor**: drag multiple elements anywhere; time (HH:mm / with seconds), date, month/day, weekday, countdown, next alarm, battery, weather, heart rate, steps, complication info; per-element color, font, size, position, ambient visibility
 - **Analog customization**: per-hand color, width (px input), cap shape (round/square/pointed); second-hand and tick toggles; tick color, style (line/dot/numbers 1–12), length/width, dot size, number size and font; info elements overlay on analog faces
 - **Compatibility**: media-permission and background-pick crash fixes; gallery scans Pictures/WearGallery and the app-specific folder; debug builds use a `.custom` application id suffix to coexist with the original

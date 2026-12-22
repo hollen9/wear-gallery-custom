@@ -2,6 +2,8 @@
 <resources>
     <string name="wf_app_name_custom">Wear Gallery Custom</string>
     <string name="wf_aod_brightness">AOD image brightness</string>
+    <string name="wf_animated_aod_freeze">Freeze animation in AOD</string>
+    <string name="wf_animated_aod_freeze_summary">GIF/APNG background pauses in ambient mode to save power</string>
     <string name="wf_elements_editor">Face elements</string>
     <string name="wf_elements_drag_hint">Drag an element to move it</string>
     <string name="wf_preview_aod">Preview AOD</string>
