@@ -23,12 +23,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.text.InputType
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import cc.chenhe.weargallery.R
@@ -56,6 +58,9 @@ class PreferenceFr : PreferenceFragmentCompat() {
 
     private val model by viewModel<PreferenceViewModel>()
 
+    private lateinit var elementsPreference: Preference
+    private var analogPreferences: List<Preference> = emptyList()
+    private var digitalVisible = false
     private lateinit var positionPreference: Preference
     private lateinit var textPreference: Preference
     private lateinit var textColorPreference: Preference
@@ -91,9 +96,36 @@ class PreferenceFr : PreferenceFragmentCompat() {
         setPreferencesFromResource(R.xml.preference_wf_main, rootKey)
 
         dimPreference = requireNotNull(findPreference("preference_watchface_dim"))
+        elementsPreference = requireNotNull(findPreference("watchface_elements_editor"))
         positionPreference = requireNotNull(findPreference("preference_watchface_text_position"))
         textPreference = requireNotNull(findPreference("preference_watchface_text"))
         textColorPreference = requireNotNull(findPreference("preference_watchface_text_color"))
+        analogPreferences = listOf(
+            "analog_hour_color", "analog_minute_color", "analog_second_color",
+            "analog_hour_width", "analog_minute_width", "analog_second_width",
+            "analog_hand_cap", "analog_show_second", "analog_show_ticks",
+            "analog_tick_color", "analog_tick_style", "analog_tick_length",
+            "analog_tick_width", "analog_tick_dot_size", "analog_tick_number_size",
+            "analog_tick_number_font", "analog_show_detail_ticks",
+            "analog_detail_tick_style", "analog_detail_tick_length",
+            "analog_detail_tick_width", "analog_detail_tick_dot_size"
+        ).mapNotNull { findPreference<Preference>(it) }
+
+        // Free-form px fields: numeric keyboard, summary shows value + px.
+        listOf(
+            "analog_hour_width", "analog_minute_width", "analog_second_width",
+            "analog_tick_length", "analog_tick_width", "analog_tick_dot_size",
+            "analog_tick_number_size", "analog_detail_tick_length",
+            "analog_detail_tick_width", "analog_detail_tick_dot_size"
+        ).mapNotNull { findPreference<EditTextPreference>(it) }.forEach { pref ->
+            pref.setOnBindEditTextListener { editText ->
+                editText.inputType = InputType.TYPE_CLASS_NUMBER or
+                    InputType.TYPE_NUMBER_FLAG_DECIMAL
+                editText.setSelectAllOnFocus(true)
+            }
+            pref.summaryProvider =
+                Preference.SummaryProvider<EditTextPreference> { "${it.text.orEmpty()} px" }
+        }
 
         dimPreference.setOnPreferenceChangeListener { _, newValue ->
             if (newValue == false || dimFlag)
@@ -123,13 +155,26 @@ class PreferenceFr : PreferenceFragmentCompat() {
     }
 
     private fun setDigitalPreferencesVisible(visible: Boolean) {
-        positionPreference.isVisible = visible
-        textPreference.isVisible = visible
-        textColorPreference.isVisible = visible
+        digitalVisible = visible
+        // Elements editor is available in both modes; analog hand options only in analog.
+        elementsPreference.isVisible = true
+        analogPreferences.forEach { it.isVisible = !visible }
+        val legacyVisible = visible && FaceElements.read(requireContext()) == null
+        positionPreference.isVisible = legacyVisible
+        textPreference.isVisible = legacyVisible
+        textColorPreference.isVisible = legacyVisible
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setDigitalPreferencesVisible(digitalVisible)
     }
 
     override fun onPreferenceTreeClick(preference: Preference?): Boolean {
         when (preference?.key) {
+            "watchface_elements_editor" -> {
+                startActivity(Intent(requireContext(), ElementsEditorAty::class.java))
+            }
             "preference_watchface_image" -> {
                 selectBgImageLauncher.launch(Unit)
             }
@@ -156,14 +201,31 @@ class PreferenceFr : PreferenceFragmentCompat() {
     @Suppress("BlockingMethodInNonBlockingContext") // IO Dispatcher
     private suspend fun copyBackground(uri: Uri) = withContext(Dispatchers.IO) {
         Timber.tag(TAG).d("Copying background image, uri=%s", uri)
-        val targetFile = File(getWatchFaceResFolder(requireContext()), WATCH_FACE_BACKGROUND)
-        if (targetFile.isFile) {
-            targetFile.delete()
-        }
-        requireContext().contentResolver.openInputStream(uri)?.use { ins ->
-            FileOutputStream(targetFile).use { fos ->
-                ins.copyTo(fos)
+        val folder = getWatchFaceResFolder(requireContext())
+        val targetFile = File(folder, WATCH_FACE_BACKGROUND)
+        val tmpFile = File(folder, "$WATCH_FACE_BACKGROUND.tmp")
+        try {
+            val ins = requireContext().contentResolver.openInputStream(uri)
+                ?: throw java.io.IOException("Cannot open $uri")
+            ins.use { input ->
+                FileOutputStream(tmpFile).use { fos -> input.copyTo(fos) }
             }
+            if (tmpFile.length() == 0L) throw java.io.IOException("Empty image")
+            if (targetFile.isFile) targetFile.delete()
+            if (!tmpFile.renameTo(targetFile)) {
+                tmpFile.copyTo(targetFile, overwrite = true)
+                tmpFile.delete()
+            }
+        } catch (e: Exception) {
+            Timber.tag(TAG).e(e, "Copy background image failed")
+            tmpFile.delete()
+            withContext(Dispatchers.Main) {
+                android.widget.Toast.makeText(
+                    requireContext(), R.string.wf_background_copy_failed,
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+            }
+            return@withContext
         }
         LocalBroadcastManager.getInstance(get())
             .sendBroadcast(Intent(ACTION_WATCH_FACE_BACKGROUND_CHANGED))

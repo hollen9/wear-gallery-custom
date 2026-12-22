@@ -5,7 +5,10 @@ import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
 import android.database.Cursor
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.provider.MediaStore
 import cc.chenhe.weargallery.common.bean.Image
 import cc.chenhe.weargallery.common.bean.ImageDateGroup
@@ -14,6 +17,7 @@ import cc.chenhe.weargallery.common.comm.bean.ImagesResp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import java.io.File
 import timber.log.Timber
 import kotlin.math.min
 
@@ -85,7 +89,7 @@ object ImageUtil {
             MediaStore.Images.Media.BUCKET_ID,
         )
 
-        ctx.contentResolver.query(
+        val folders = ctx.contentResolver.query(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             projection,
             null,
@@ -140,6 +144,96 @@ object ImageUtil {
             Timber.tag(TAG).w("queryFolders: cursor is null")
             emptyList()
         }
+        val scanned = scanWearGalleryFolders(ctx)
+        if (scanned.isEmpty() ||
+            folders.any { it.name == WEAR_GALLERY_FOLDER || it.id == WEAR_GALLERY_BUCKET_ID }) {
+            folders
+        } else {
+            val first = scanned.first()
+            folders + ImageFolder(
+                WEAR_GALLERY_FOLDER,
+                WEAR_GALLERY_BUCKET_ID,
+                scanned.size,
+                ImageFolder.Preview(
+                    first.uri, first.size, first.takenTime, first.addedTime, first.modifiedTime
+                ),
+                first.file?.let { File(it).parent } ?: "",
+            )
+        }
+    }
+
+
+    // --------------------------------------------------------------------------------
+    // Direct folder scan fallback.
+    // adb-pushed files may not be indexed by MediaStore (scoped storage on newer
+    // Wear OS), so merge images found in Pictures/WearGallery into query results.
+    // Fixed synthetic bucket id; MediaStore bucket ids are path hashes and could
+    // theoretically collide, but this value is far outside typical hash outputs
+    // for real paths and a collision would only merge two folders in the UI.
+    // --------------------------------------------------------------------------------
+
+    const val WEAR_GALLERY_BUCKET_ID = -987654321
+    private const val WEAR_GALLERY_FOLDER = "WearGallery"
+    private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif")
+
+    private fun scanWearGalleryFolders(ctx: Context): List<Image> {
+        val dirs = mutableListOf<File>()
+        try {
+            @Suppress("DEPRECATION")
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+                ?.let { dirs += File(it, WEAR_GALLERY_FOLDER) }
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "scan: public pictures dir unavailable")
+        }
+        try {
+            ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES)?.let { dirs += it }
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "scan: external files dir unavailable")
+        }
+
+        val result = mutableListOf<Image>()
+        val seenPaths = mutableSetOf<String>()
+        for (dir in dirs) {
+            try {
+                if (!dir.isDirectory) continue
+                val files = dir.walkTopDown().maxDepth(3)
+                    .filter { it.isFile && it.length() > 0 &&
+                        it.extension.lowercase() in IMAGE_EXTENSIONS }
+                    .toList()
+                for (file in files) {
+                    val path = try { file.canonicalPath } catch (e: Exception) { file.absolutePath }
+                    if (!seenPaths.add(path)) continue
+                    val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    try { BitmapFactory.decodeFile(file.absolutePath, opts) } catch (e: Exception) { }
+                    val modifiedMs = file.lastModified()
+                    result += Image(
+                        uri = Uri.fromFile(file),
+                        name = file.name,
+                        takenTime = modifiedMs,
+                        // MediaStore DATE_MODIFIED/DATE_ADDED are seconds; match that.
+                        modifiedTime = modifiedMs / 1000,
+                        addedTime = modifiedMs / 1000,
+                        size = file.length(),
+                        width = if (opts.outWidth > 0) opts.outWidth else 0,
+                        height = if (opts.outHeight > 0) opts.outHeight else 0,
+                        mime = when (file.extension.lowercase()) {
+                            "jpg", "jpeg" -> "image/jpeg"
+                            "png" -> "image/png"
+                            "webp" -> "image/webp"
+                            "gif" -> "image/gif"
+                            else -> null
+                        },
+                        bucketName = WEAR_GALLERY_FOLDER,
+                        bucketId = WEAR_GALLERY_BUCKET_ID,
+                        file = file.absolutePath,
+                    )
+                }
+            } catch (e: Exception) {
+                Timber.tag(TAG).w(e, "scan: failed to scan %s", dir.absolutePath)
+            }
+        }
+        Timber.tag(TAG).v("scan: found %d pictures in WearGallery folders", result.size)
+        return result.sortedByDescending { it.modifiedTime }
     }
 
     suspend fun queryBucketImages(context: Context, bucketId: Int?): List<Image> {
@@ -332,8 +426,11 @@ object ImageUtil {
             selection += " AND ${MediaStore.Images.Media._ID} in $idStr"
         }
 
+        if (bucketId == WEAR_GALLERY_BUCKET_ID && ids == null) {
+            return@withContext scanWearGalleryFolders(context)
+        }
         val imageParser = ImageParser()
-        context.contentResolver.query(
+        val mediaImages = context.contentResolver.query(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             imageParser.imageProjection,
             selection,
@@ -341,14 +438,29 @@ object ImageUtil {
             IMAGE_SORT_ORDER
         )?.use { cursor ->
             imageParser.getIndex(cursor)
-
             val result = ArrayList<Image>(cursor.count)
             while (cursor.moveToNext()) {
                 result += imageParser.parserRow(cursor)
             }
-            return@withContext result
+            result
+        } ?: emptyList()
+
+        if (ids != null) return@withContext mediaImages
+        val scanned = scanWearGalleryFolders(context)
+        if (scanned.isEmpty()) return@withContext mediaImages
+        if (bucketId != null) {
+            // Specific MediaStore bucket requested; scanned images belong to the
+            // synthetic WearGallery bucket only, unless MediaStore found nothing
+            // for a bucket named WearGallery (handled by the synthetic id above).
+            return@withContext mediaImages
         }
-        emptyList()
+        val knownPaths = mediaImages.mapNotNull { it.file }.toMutableSet()
+        val knownNameSize = mediaImages.map { it.name to it.size }.toMutableSet()
+        val merged = mediaImages + scanned.filter { img ->
+            (img.file == null || img.file !in knownPaths) &&
+                (img.name to img.size) !in knownNameSize
+        }
+        merged.sortedByDescending { it.modifiedTime }
     }
 
     /**

@@ -48,6 +48,7 @@ class PickImageAty : AppCompatActivity() {
                 override fun onPick(image: Image) {
                     val r = Intent().apply {
                         data = image.uri
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
                     setResult(Activity.RESULT_OK, r)
                     finish()

@@ -135,7 +135,8 @@ class MainAty : AppCompatActivity() {
     private fun hasPermission(): Boolean {
         return ContextCompat.checkSelfPermission(
             this,
-            Manifest.permission.READ_EXTERNAL_STORAGE
+            if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES
+            else Manifest.permission.READ_EXTERNAL_STORAGE
         ) == PackageManager.PERMISSION_GRANTED && (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q ||
                 ContextCompat.checkSelfPermission(
                     this,

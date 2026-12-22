@@ -20,8 +20,9 @@ android {
         @SuppressLint("ExpiredTargetSdkVersion")
         // wear os has its own limitation: https://support.google.com/googleplay/android-developer/answer/11926878
         targetSdk = 30
-        versionCode = 220603021 // header(22)+xx.xx.xx+device(0-phone; 1-wear)
-        versionName = "v6.3.2"
+        versionCode = 220603031 // header(22)+xx.xx.xx+device(0-phone; 1-wear)
+        versionName = "v6.3.3-custom"
+        manifestPlaceholders["faceAppLabel"] = "@string/app_name"
 
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
@@ -44,6 +45,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            applicationIdSuffix = ".custom"
+            manifestPlaceholders["faceAppLabel"] = "@string/wf_app_name_custom"
+        }
         release {
             signingConfigs.findByName("release")?.also { signingConfig = it }
             isMinifyEnabled = true

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wf_app_name_custom">Wear Gallery Custom</string>
+    <string name="wf_aod_brightness">AOD image brightness</string>
+    <string name="wf_elements_editor">Face elements</string>
+    <string name="wf_elements_drag_hint">Drag an element to move it</string>
+    <string name="wf_preview_aod">Preview AOD</string>
+    <string name="wf_element_time">Time (HH:mm)</string>
+    <string name="wf_element_time_seconds">Time with seconds</string>
+    <string name="wf_element_date">Date</string>
+    <string name="wf_element_weekday">Weekday</string>
+    <string name="wf_element_battery">Watch battery</string>
+    <string name="wf_element_weather">Weather / temperature</string>
+    <string name="wf_element_heart">Heart rate</string>
+    <string name="wf_element_steps">Steps</string>
+    <string name="wf_element_complication">Other wearable info</string>
+    <string name="wf_element_text">Custom text</string>
+    <string name="wf_element_add">Add element</string>
+    <string name="wf_element_select">Select element</string>
+    <string name="wf_element_selected">Selected: %1$s</string>
+    <string name="wf_element_position">Position</string>
+    <string name="wf_element_size">Text size</string>
+    <string name="wf_element_color">Text color</string>
+    <string name="wf_element_font">Font</string>
+    <string name="wf_element_edit_text">Edit text</string>
+    <string name="wf_element_source">Choose data source</string>
+    <string name="wf_element_hide_aod">Hide in AOD</string>
+    <string name="wf_element_show_aod">Show in AOD</string>
+    <string name="wf_element_delete">Remove element</string>
+    <string name="wf_element_x">Horizontal</string>
+    <string name="wf_element_y">Vertical</string>
+    <string name="wf_element_hex">Hex color</string>
+    <string name="wf_element_source_unavailable">Data source chooser unavailable</string>
+    <string name="wf_elements_legacy">Use original layout</string>
+    <string name="wf_elements_legacy_confirm">Remove custom elements and return to the original layout?</string>
+    <string name="wf_elements_done">Done</string>
+    <string name="wf_font_sans">Sans serif</string>
+    <string name="wf_font_light">Light</string>
+    <string name="wf_font_medium">Medium</string>
+    <string name="wf_font_bold">Bold</string>
+    <string name="wf_font_condensed">Condensed</string>
+    <string name="wf_font_serif">Serif</string>
+    <string name="wf_font_italic">Serif italic</string>
+    <string name="wf_font_mono">Monospace</string>
+    <string-array name="wf_aod_brightness_entries"><item>10%</item><item>30%</item><item>50%</item><item>75%</item><item>100%</item></string-array>
+    <string-array name="wf_aod_brightness_values" translatable="false"><item>10</item><item>30</item><item>50</item><item>75</item><item>100</item></string-array>
+    <string name="wf_element_hour">Hour</string>
+    <string name="wf_element_minute">Minute</string>
+    <string name="wf_element_am_pm">AM / PM</string>
+    <string name="wf_element_day">Day of month</string>
+    <string name="wf_element_month">Month</string>
+    <string name="wf_element_year">Year</string>
+    <string name="wf_element_text_hint">Use {h}, {m}, {y}, {mo}, {d} and {nl} for dynamic values and a new line.</string>
+    <string name="wf_element_limit">At most 12 elements</string>
+    <string name="wf_element_delete_confirm">Remove this %1$s element?</string>
+    <string name="wf_background_copy_failed">Failed to set background image</string>
+
+    <string name="wf_element_month_day">Month / day</string>
+    <string name="wf_element_countdown">Countdown</string>
+    <string name="wf_element_alarm">Next alarm</string>
+    <string name="wf_element_countdown_target">Countdown target time</string>
+    <string name="wf_element_countdown_hint">Enter a time of day as HH:mm, for example 18:00.</string>
+    <string name="wf_analog_hour_color">Hour hand color</string>
+    <string name="wf_analog_minute_color">Minute hand color</string>
+    <string name="wf_analog_second_color">Second hand color</string>
+    <string name="wf_analog_hour_width">Hour hand width (px)</string>
+    <string name="wf_analog_minute_width">Minute hand width (px)</string>
+    <string name="wf_analog_second_width">Second hand width (px)</string>
+    <string name="wf_analog_hand_cap">Hand shape</string>
+    <string name="wf_analog_show_second">Show second hand</string>
+    <string name="wf_analog_show_ticks">Show hour ticks</string>
+    <string name="wf_analog_show_detail_ticks">Show minute ticks</string>
+    <string-array name="wf_analog_color_entries"><item>Auto (from image)</item><item>White</item><item>Pink</item><item>Red</item><item>Orange</item><item>Yellow</item><item>Green</item><item>Cyan</item><item>Blue</item><item>Purple</item><item>Black</item></string-array>
+    <string-array name="wf_analog_color_values" translatable="false"><item>auto</item><item>white</item><item>pink</item><item>red</item><item>orange</item><item>yellow</item><item>green</item><item>cyan</item><item>blue</item><item>purple</item><item>black</item></string-array>
+    <string-array name="wf_analog_cap_entries"><item>Round</item><item>Square</item><item>Pointed</item></string-array>
+    <string-array name="wf_analog_cap_values" translatable="false"><item>round</item><item>square</item><item>pointed</item></string-array>
+    <string name="wf_analog_tick_color">Tick color</string>
+    <string name="wf_analog_tick_style">Tick style</string>
+    <string name="wf_analog_tick_length">Tick length (px)</string>
+    <string name="wf_analog_tick_width">Tick width (px)</string>
+    <string name="wf_analog_tick_dot_size">Tick dot radius (px)</string>
+    <string name="wf_analog_tick_number_size">Tick number size (px)</string>
+    <string name="wf_analog_tick_number_font">Tick number font</string>
+    <string name="wf_analog_detail_tick_style">Minute tick style</string>
+    <string name="wf_analog_detail_tick_length">Minute tick length (px)</string>
+    <string name="wf_analog_detail_tick_width">Minute tick width (px)</string>
+    <string name="wf_analog_detail_tick_dot_size">Minute tick dot radius (px)</string>
+    <string-array name="wf_analog_tick_style_entries"><item>Line</item><item>Dot</item><item>Number</item></string-array>
+    <string-array name="wf_analog_tick_style_values" translatable="false"><item>line</item><item>dot</item><item>number</item></string-array>
+    <string-array name="wf_analog_detail_tick_style_entries"><item>Line</item><item>Dot</item></string-array>
+    <string-array name="wf_analog_detail_tick_style_values" translatable="false"><item>line</item><item>dot</item></string-array>
+    <string-array name="wf_analog_tick_font_entries"><item>Sans serif</item><item>Light</item><item>Medium</item><item>Bold</item><item>Condensed</item><item>Serif</item><item>Monospace</item></string-array>
+    <string-array name="wf_analog_tick_font_values" translatable="false"><item>SANS</item><item>LIGHT</item><item>MEDIUM</item><item>BOLD</item><item>CONDENSED</item><item>SERIF</item><item>MONO</item></string-array>
+</resources>

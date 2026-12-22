@@ -18,6 +18,7 @@ android {
         targetSdk = 33
         versionCode = 220603020 // header(22)+xx.xx.xx+device(0-phone; 1-wear)
         versionName = "v6.3.2"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -38,6 +39,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            applicationIdSuffix = ".custom"
+            manifestPlaceholders["appLabel"] = "Wear Gallery Custom"
+        }
         release {
             signingConfigs.findByName("release")?.also { signingConfig = it }
             isMinifyEnabled = true

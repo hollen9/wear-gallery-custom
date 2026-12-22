@@ -13,7 +13,13 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven("https://jitpack.io")
-        jcenter()
+        // These historical releases were published to JCenter before its shutdown.
+        maven("https://maven.aliyun.com/repository/jcenter") {
+            content {
+                includeGroup("cc.chenhe")
+                includeGroup("me.panpf")
+            }
+        }
     }
 }
 

@@ -6,8 +6,17 @@
         app:title="@string/wf_preference_title" />
 
     <SwitchPreferenceCompat
+        app:defaultValue="true"
         app:key="preference_watchface_dim"
         app:title="@string/wf_preference_dim" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="30"
+        app:entries="@array/wf_aod_brightness_entries"
+        app:entryValues="@array/wf_aod_brightness_values"
+        app:key="watchface_aod_brightness"
+        app:title="@string/wf_aod_brightness"
+        app:useSimpleSummaryProvider="true" />
 
     <Preference
         app:icon="@drawable/ic_pref_wf_image"
@@ -21,6 +30,182 @@
         app:icon="@drawable/ic_pref_wf_type"
         app:key="watchface_type"
         app:title="@string/wf_preference_type"
+        app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        app:icon="@drawable/ic_pref_wf_text_position"
+        app:key="watchface_elements_editor"
+        app:title="@string/wf_elements_editor" />
+
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="auto"
+        app:entries="@array/wf_analog_color_entries"
+        app:entryValues="@array/wf_analog_color_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_hour_color"
+        app:title="@string/wf_analog_hour_color"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="auto"
+        app:entries="@array/wf_analog_color_entries"
+        app:entryValues="@array/wf_analog_color_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_minute_color"
+        app:title="@string/wf_analog_minute_color"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="auto"
+        app:entries="@array/wf_analog_color_entries"
+        app:entryValues="@array/wf_analog_color_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_second_color"
+        app:title="@string/wf_analog_second_color"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="5"
+        app:dialogTitle="@string/wf_analog_hour_width"
+        app:isPreferenceVisible="false"
+        app:key="analog_hour_width"
+        app:title="@string/wf_analog_hour_width"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="3"
+        app:dialogTitle="@string/wf_analog_minute_width"
+        app:isPreferenceVisible="false"
+        app:key="analog_minute_width"
+        app:title="@string/wf_analog_minute_width"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="2"
+        app:dialogTitle="@string/wf_analog_second_width"
+        app:isPreferenceVisible="false"
+        app:key="analog_second_width"
+        app:title="@string/wf_analog_second_width"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="round"
+        app:entries="@array/wf_analog_cap_entries"
+        app:entryValues="@array/wf_analog_cap_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_hand_cap"
+        app:title="@string/wf_analog_hand_cap"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:isPreferenceVisible="false"
+        app:key="analog_show_second"
+        app:title="@string/wf_analog_show_second" />
+
+    <SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:isPreferenceVisible="false"
+        app:key="analog_show_ticks"
+        app:title="@string/wf_analog_show_ticks" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="auto"
+        app:entries="@array/wf_analog_color_entries"
+        app:entryValues="@array/wf_analog_color_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_color"
+        app:title="@string/wf_analog_tick_color"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="line"
+        app:entries="@array/wf_analog_tick_style_entries"
+        app:entryValues="@array/wf_analog_tick_style_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_style"
+        app:title="@string/wf_analog_tick_style"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="10"
+        app:dialogTitle="@string/wf_analog_tick_length"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_length"
+        app:title="@string/wf_analog_tick_length"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="2"
+        app:dialogTitle="@string/wf_analog_tick_width"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_width"
+        app:title="@string/wf_analog_tick_width"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="4"
+        app:dialogTitle="@string/wf_analog_tick_dot_size"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_dot_size"
+        app:title="@string/wf_analog_tick_dot_size"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="28"
+        app:dialogTitle="@string/wf_analog_tick_number_size"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_number_size"
+        app:title="@string/wf_analog_tick_number_size"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="SANS"
+        app:entries="@array/wf_analog_tick_font_entries"
+        app:entryValues="@array/wf_analog_tick_font_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_tick_number_font"
+        app:title="@string/wf_analog_tick_number_font"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:isPreferenceVisible="false"
+        app:key="analog_show_detail_ticks"
+        app:title="@string/wf_analog_show_detail_ticks" />
+
+    <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="line"
+        app:entries="@array/wf_analog_detail_tick_style_entries"
+        app:entryValues="@array/wf_analog_detail_tick_style_values"
+        app:isPreferenceVisible="false"
+        app:key="analog_detail_tick_style"
+        app:title="@string/wf_analog_detail_tick_style"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="6"
+        app:dialogTitle="@string/wf_analog_detail_tick_length"
+        app:isPreferenceVisible="false"
+        app:key="analog_detail_tick_length"
+        app:title="@string/wf_analog_detail_tick_length"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="1"
+        app:dialogTitle="@string/wf_analog_detail_tick_width"
+        app:isPreferenceVisible="false"
+        app:key="analog_detail_tick_width"
+        app:title="@string/wf_analog_detail_tick_width"
+        app:useSimpleSummaryProvider="true" />
+
+    <EditTextPreference
+        app:defaultValue="2"
+        app:dialogTitle="@string/wf_analog_detail_tick_dot_size"
+        app:isPreferenceVisible="false"
+        app:key="analog_detail_tick_dot_size"
+        app:title="@string/wf_analog_detail_tick_dot_size"
         app:useSimpleSummaryProvider="true" />
 
     <Preference

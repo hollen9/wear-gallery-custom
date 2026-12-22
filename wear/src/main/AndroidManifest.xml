@@ -4,6 +4,7 @@
 
     <uses-feature android:name="android.hardware.type.watch" />
 
+    <uses-permission android:name="com.google.android.wearable.permission.RECEIVE_COMPLICATION_DATA" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -13,7 +14,8 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
@@ -22,11 +24,11 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="${faceAppLabel}"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.WearGallery"
-        tools:replace="android:allowBackup"
+        tools:replace="android:allowBackup,android:label"
         tools:targetApi="s">
 
         <meta-data
@@ -45,11 +47,13 @@
         <activity
             android:name=".ui.IntroduceAty"
             android:launchMode="singleTop" />
+        <activity android:name=".watchface.ElementsEditorAty" android:exported="false" />
+        <activity android:name="android.support.wearable.complications.ComplicationHelperActivity" android:exported="false" />
         <activity
             android:name=".watchface.PreferenceAty"
             android:exported="true">
             <intent-filter>
-                <action android:name="cc.chenhe.weargallery.watchface.CONFIG_ACTIVITY" />
+                <action android:name="${applicationId}.watchface.CONFIG_ACTIVITY" />
 
                 <category android:name="com.google.android.wearable.watchface.category.WEARABLE_CONFIGURATION" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -122,7 +126,7 @@
         <service
             android:name="cc.chenhe.weargallery.watchface.WatchFaceService"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="${faceAppLabel}"
             android:permission="android.permission.BIND_WALLPAPER">
             <meta-data
                 android:name="android.service.wallpaper"
@@ -135,7 +139,7 @@
                 android:resource="@drawable/preview" />
             <meta-data
                 android:name="com.google.android.wearable.watchface.wearableConfigurationAction"
-                android:value="cc.chenhe.weargallery.watchface.CONFIG_ACTIVITY" />
+                android:value="${applicationId}.watchface.CONFIG_ACTIVITY" />
 
             <intent-filter>
                 <action android:name="android.service.wallpaper.WallpaperService" />

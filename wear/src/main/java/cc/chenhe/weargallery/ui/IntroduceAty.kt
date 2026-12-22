@@ -39,7 +39,9 @@ class IntroduceAty : IntroActivity() {
         isButtonBackVisible = false
         isPagerIndicatorVisible = false
 
-        val permissions = if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+        val permissions = if (Build.VERSION.SDK_INT >= 33) {
+            arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
+        } else if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
         } else {
             arrayOf(

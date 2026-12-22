@@ -30,6 +30,7 @@ import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.preference.PreferenceManager
 import cc.chenhe.weargallery.R
 import cc.chenhe.weargallery.common.util.ControlledRunner
 import cc.chenhe.weargallery.uilts.*
@@ -66,6 +67,8 @@ abstract class Painter(
         fun is24Hour(): Boolean
 
         fun displayImageInDim(): Boolean
+
+        fun invalidate() {}
     }
 
     protected var width: Int = 0
@@ -81,6 +84,9 @@ abstract class Painter(
     protected val calendar: Calendar get() = capacity.getCalendar()
     protected val is24Hour: Boolean get() = capacity.is24Hour()
     protected val displayImageInDim: Boolean get() = capacity.displayImageInDim()
+
+    private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+    private val backgroundPaint = Paint(Paint.FILTER_BITMAP_FLAG)
 
     protected var bg: Bitmap? = null
         private set
@@ -149,6 +155,7 @@ abstract class Painter(
      */
     protected suspend fun loadBackgroundImage(width: Int, height: Int) =
         withContext(Dispatchers.Default) {
+            if (width <= 0 || height <= 0) return@withContext
             Timber.tag(TAG).d("Loading background picture.")
             val file = File(getWatchFaceResFolder(context), WATCH_FACE_BACKGROUND)
             if (!file.isFile) {
@@ -159,6 +166,7 @@ abstract class Painter(
                 ) as BitmapDrawable).bitmap
                 bg = Bitmap.createScaledBitmap(img, width, height, true)
                 onBackgroundImageLoaded()
+                withContext(Dispatchers.Main) { capacity.invalidate() }
                 return@withContext
             }
             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -174,7 +182,7 @@ abstract class Painter(
                 }
             }
 
-            var img = BitmapFactory.decodeFile(file.absolutePath, options)
+            var img = BitmapFactory.decodeFile(file.absolutePath, options) ?: return@withContext
             val rotate = getExifRotateAngle(file.absolutePath)
             if (rotate != 0) {
                 // Let's rotate it first to avoid affect the width and height judgment.
@@ -217,7 +225,22 @@ abstract class Painter(
             bg = img
             Timber.tag(TAG).d("Load background picture finish. ${img.width}x${img.height}")
             onBackgroundImageLoaded()
+            withContext(Dispatchers.Main) { capacity.invalidate() }
         }
+
+    protected fun drawBackground(canvas: Canvas) {
+        canvas.drawColor(Color.BLACK)
+        if (isInAmbientMode && !displayImageInDim) return
+        val image = bg ?: return
+        val brightness = if (isInAmbientMode) {
+            preferences.getString("watchface_aod_brightness", "30")?.toIntOrNull() ?: 30
+        } else 100
+        backgroundPaint.alpha = brightness.coerceIn(10, 100) * 255 / 100
+        // Draw the cached image into the current surface, including after an ambient resize.
+        canvas.drawBitmap(image, null, Rect(0, 0, width, height), backgroundPaint)
+    }
+
+    protected fun requestRedraw() = capacity.invalidate()
 
     private fun calculateInSample(
         options: BitmapFactory.Options,

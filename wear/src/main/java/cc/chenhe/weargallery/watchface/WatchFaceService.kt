@@ -18,6 +18,10 @@
 package cc.chenhe.weargallery.watchface
 
 import android.content.Context
+import android.content.SharedPreferences
+import android.support.wearable.complications.ComplicationData
+import android.support.wearable.complications.SystemProviders
+import androidx.preference.PreferenceManager
 import android.graphics.Canvas
 import android.graphics.Rect
 import android.view.SurfaceHolder
@@ -73,6 +77,36 @@ class WatchFaceService : BaseWatchFaceService() {
                 invalidate()
         }
         private val styleObserver = StyleObserver()
+        private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == FaceElements.KEY) updateComplications()
+            if (key == FaceElements.KEY || key == "watchface_aod_brightness") invalidate()
+        }
+
+        private var activeSlots: Set<Int> = emptySet()
+
+        private fun updateComplications() {
+            // Info elements render in both digital and analog modes.
+            val ids = FaceElements.read(context).orEmpty().mapNotNull { it.slotId }.toSet()
+            if (ids != activeSlots) {
+                activeSlots = ids
+                setActiveComplications(*ids.toIntArray())
+            }
+        }
+
+        override fun onTapCommand(tapType: Int, x: Int, y: Int, eventTime: Long) {
+            super.onTapCommand(tapType, x, y, eventTime)
+            if (tapType != TAP_TYPE_TAP) return
+            val element = (painter as? DigitalPainter)?.elementAt(x.toFloat(), y.toFloat())
+                ?: (painter as? AnalogPainter)?.elementAt(x.toFloat(), y.toFloat()) ?: return
+            runCatching { FaceData.tapAction(element.slotId)?.send() }
+        }
+
+        override fun onComplicationDataUpdate(watchFaceComplicationId: Int, data: ComplicationData) {
+            super.onComplicationDataUpdate(watchFaceComplicationId, data)
+            FaceData.update(watchFaceComplicationId, data)
+            invalidate()
+        }
         private var painter: Painter? = null
 
         private var holder: SurfaceHolder? = null
@@ -87,6 +121,8 @@ class WatchFaceService : BaseWatchFaceService() {
             override fun is24Hour(): Boolean = !is12h
 
             override fun displayImageInDim(): Boolean = showImageInDim.value ?: true
+
+            override fun invalidate() = this@MyEngine.invalidate()
         }
 
         private inner class StyleObserver : Observer<StyleMode> {
@@ -98,6 +134,7 @@ class WatchFaceService : BaseWatchFaceService() {
                         }
                         painter?.onDestroy()
                         painter = createPainter { AnalogPainter(this@WatchFaceService, cap) }
+                        setInteractiveUpdateRateMS(50)
                     }
                     StyleMode.Digital -> {
                         if (painter != null && painter is DigitalPainter) {
@@ -105,8 +142,11 @@ class WatchFaceService : BaseWatchFaceService() {
                         }
                         painter?.onDestroy()
                         painter = createPainter { DigitalPainter(this@WatchFaceService, cap) }
+                        setInteractiveUpdateRateMS(1000)
                     }
                 }
+                updateComplications()
+                invalidate()
             }
         }
 
@@ -128,12 +168,17 @@ class WatchFaceService : BaseWatchFaceService() {
             super.onCreate(holder)
             setInteractiveUpdateRateMS(50)
             this.holder = holder
+            preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
+            setDefaultSystemComplicationProvider(102, SystemProviders.STEP_COUNT, ComplicationData.TYPE_SHORT_TEXT)
             showImageInDim.observeForever(showImageInDimObserver)
             type.observeForever(styleObserver)
         }
 
         override fun onSurfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+            super.onSurfaceChanged(holder, format, width, height)
             updateDeviceAttr(holder, width, height)
+            if (painter == null) type.value?.let { styleObserver.onChanged(it) }
+            invalidate()
         }
 
         /**
@@ -162,6 +207,7 @@ class WatchFaceService : BaseWatchFaceService() {
         override fun onAmbientModeChanged(inAmbientMode: Boolean) {
             super.onAmbientModeChanged(inAmbientMode)
             painter?.onAmbientModeChanged(inAmbientMode)
+            invalidate()
         }
 
         override fun onDraw(canvas: Canvas, bounds: Rect) {
@@ -177,6 +223,7 @@ class WatchFaceService : BaseWatchFaceService() {
         }
 
         override fun onDestroy() {
+            preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener)
             if (::type.isInitialized) {
                 type.removeObserver(styleObserver)
             }

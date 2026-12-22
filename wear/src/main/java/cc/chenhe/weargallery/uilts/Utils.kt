@@ -166,9 +166,14 @@ private fun getProperty(key: String, defaultValue: String): String {
 }
 
 fun checkStoragePermissions(context: Context): Boolean {
+    val permission = if (android.os.Build.VERSION.SDK_INT >= 33) {
+        Manifest.permission.READ_MEDIA_IMAGES
+    } else {
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    }
     return ContextCompat.checkSelfPermission(
         context,
-        Manifest.permission.READ_EXTERNAL_STORAGE
+        permission
     ) == PackageManager.PERMISSION_GRANTED
 }
 

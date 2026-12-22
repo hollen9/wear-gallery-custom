@@ -93,8 +93,15 @@ private const val PREFERENCE_WF_DIM = "preference_watchface_dim"
 /**
  * Whether show image background in dim mode.
  */
-fun fetchWatchFaceDimImage(context: Context, init: Boolean) =
-    SpBooleanLiveData(getSp(context), PREFERENCE_WF_DIM, false, init)
+fun fetchWatchFaceDimImage(context: Context, init: Boolean): SpBooleanLiveData {
+    // One-time migration: older versions defaulted to hiding the image in AOD and may
+    // have persisted false. Force it on once; later user changes are respected.
+    val sp = getSp(context)
+    if (!sp.getBoolean("aod_dim_migrated_v1", false)) {
+        sp.edit().putBoolean(PREFERENCE_WF_DIM, true).putBoolean("aod_dim_migrated_v1", true).apply()
+    }
+    return SpBooleanLiveData(sp, PREFERENCE_WF_DIM, true, init)
+}
 
 // --------------------------
 // -     Time Text Tag      -
@@ -180,10 +187,13 @@ fun resetWatchFaceTimeFormat(context: Context) {
 }
 
 fun fetchWatchFaceTimeTextColor(context: Context, init: Boolean) =
-    SpIntLiveData(getSp(context), PREFERENCE_WF_TIME_TEXT_COLOR, Color.BLACK, init)
+    SpIntLiveData(getSp(context), PREFERENCE_WF_TIME_TEXT_COLOR, Color.WHITE, init)
 
 fun getWatchFaceTimeTextColor(context: Context): Int = getSp(context)
-    .getInt(PREFERENCE_WF_TIME_TEXT_COLOR, Color.BLACK)
+    .getInt(PREFERENCE_WF_TIME_TEXT_COLOR, Color.WHITE)
+
+fun hasWatchFaceTimeTextColor(context: Context): Boolean =
+    getSp(context).contains(PREFERENCE_WF_TIME_TEXT_COLOR)
 
 fun setWatchFaceTimeTextColor(context: Context, @ColorInt newColor: Int) {
     getSp(context).edit {
