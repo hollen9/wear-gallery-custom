@@ -16,8 +16,8 @@ android {
         applicationId = "cc.chenhe.weargallery"
         minSdk = 23
         targetSdk = 33
-        versionCode = 220603020 // header(22)+xx.xx.xx+device(0-phone; 1-wear)
-        versionName = "v6.3.2"
+        versionCode = 220603070 // header(22)+xx.xx.xx+device(0-phone; 1-wear)
+        versionName = "v6.3.7-custom"
         manifestPlaceholders["appLabel"] = "@string/app_name"
 
         vectorDrawables.useSupportLibrary = true

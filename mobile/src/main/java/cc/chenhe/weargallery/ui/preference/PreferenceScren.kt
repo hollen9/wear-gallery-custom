@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import cc.chenhe.weargallery.R
+import cc.chenhe.weargallery.common.AppLanguage
 import cc.chenhe.weargallery.common.util.*
 import cc.chenhe.weargallery.ui.theme.ContentAlpha
 import cc.chenhe.weargallery.ui.theme.WearGalleryTheme
@@ -179,6 +180,14 @@ private fun RegularPreferenceGroup(
     foregroundNotification: Boolean,
 ) {
     Card(modifier = Modifier.animateContentSize()) {
+        val languageContext = LocalContext.current
+        PreferenceItem(
+            icon = Icons.Rounded.Language,
+            title = stringResource(cc.chenhe.weargallery.common.R.string.lib_language),
+            message = AppLanguage.summary(languageContext),
+            onClick = { AppLanguage.show(languageContext) }
+        )
+        Divider(modifier = Modifier.padding(horizontal = 48.dp))
         PreferenceItem(
             icon = Icons.Rounded.Watch,
             title = stringResource(id = R.string.pref_phone_show_tips_about_watch),

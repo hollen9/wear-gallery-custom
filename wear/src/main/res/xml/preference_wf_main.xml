@@ -5,6 +5,10 @@
         app:layout="@layout/preference_title"
         app:title="@string/wf_preference_title" />
 
+    <Preference
+        app:key="app_language"
+        app:title="@string/lib_language" />
+
     <SwitchPreferenceCompat
         app:defaultValue="true"
         app:key="preference_watchface_dim"

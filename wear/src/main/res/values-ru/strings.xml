@@ -34,11 +34,13 @@
         <item quantity="one">Вы действительно хотите удалить это %1$d изображение?</item>
         <item quantity="many">Вы действительно хотите удалить эти %1$d изображения?</item>
         <item quantity="few">Вы действительно хотите удалить эти %1$d изображения?</item>
+        <item quantity="other">Вы действительно хотите удалить эти %1$d изображения?</item>
     </plurals>
     <plurals name="local_delete_image_folders_confirm">
         <item quantity="one">Вы действительно хотите удалить изображения из этой папки %1$d?</item>
         <item quantity="few">Вы действительно хотите удалить изображения из этих папок %1$d?</item>
         <item quantity="many">Вы действительно хотите удалить изображения из этих папок %1$d?</item>
+        <item quantity="other">Вы действительно хотите удалить изображения из этих папок %1$d?</item>
     </plurals>
     <string name="local_err_permission_title">Ошибка</string>
     <string name="local_err_permission_content">Разрешения на чтение и запись SD-карты необходимы для сканирования локальных изображений, пожалуйста, предоставьте их.</string>
@@ -136,4 +138,8 @@
     <string name="notify_upgrade_title">Обновление</string>
     <string name="notify_upgrade_text">Wear Галерея обновляется и сохраняет данные. Не останавливайте приложение.</string>
 
+    <string name="fr_whether_show_phone_image_title">Фото телефона</string>
+    <string name="fr_whether_show_phone_image_text">Для просмотра фото в реальном времени установите Wear Gallery на сопряжённый телефон Android. Доступны другие функции, включая передачу по Wi-Fi. Выбор можно изменить в настройках.</string>
+    <string name="fr_whether_show_phone_image_enable">Включить</string>
+    <string name="fr_whether_show_phone_image_disable">Отключить</string>
 </resources>

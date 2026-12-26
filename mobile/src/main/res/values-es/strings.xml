@@ -4,24 +4,24 @@
     <string name="confirm">Confirmar</string>
     <string name="tip">Consejos</string>
     <string name="image_des">Imágenes</string>
-    <string name="date_format_nonyear">MMMM d</string>
-    <string name="date_format_year">MMMM d, aaaa</string>
-    <string name="date_format_full">MMMM d, aaaa HH:mm</string>
+    <string name="date_format_nonyear">d MMMM</string>
+    <string name="date_format_year">d MMMM yyyy</string>
+    <string name="date_format_full">d MMMM yyyy HH:mm</string>
     <string name="today">Hoy</string>
     <string name="icon">Icono</string>
     <string name="main_preference">Preferencias</string>
     <string name="main_legacy"><u>Legal</u></string>
 
-    <string name="nav_menu_images">Imñagenes</string>
+    <string name="nav_menu_images">Imágenes</string>
     <string name="nav_menu_folders">Carpetas</string>
 
     <string name="main_card_intro">Consejos</string>
-    <string name="main_card_intro_msg">La aplicación del teléfono solamente sirve datos al reloj y ya no ofrece la galleria de fotos en el mismo.\nPuedes pasar fotos del teléfono al reloj usando cualquier aplicación para ello.</string>
+    <string name="main_card_intro_msg">La aplicación del teléfono solamente sirve datos al reloj y ya no ofrece la galería de fotos en el mismo.\nPuedes pasar fotos del teléfono al reloj usando cualquier aplicación para ello.</string>
     <string name="main_card_tic">Atención</string>
     <string name="main_card_tic_msg">A Ticwear ya no se le da soporte.(TicWatch bajo WearOS no está afectado). Deberías desinstalar esta aplicación de su teléfono y usar un cable para la transmisión de datos si no tiene un reloj WearOS.</string>
     <string name="main_card_install_to_watch_title">INSTALAR en el RELOJ</string>
     <string name="main_card_install_to_watch_message">Instalar aplicaciones en el reloj mediante bluetooth ya no es posible. Tienes que descargar manualmente WearGallery desde la Tienda del reloj. También puedes instalarla mediante ADB.</string>
-    <string name="main_card_auto_run_title">Auto run</string>
+    <string name="main_card_auto_run_title">Inicio automático</string>
     <string name="main_card_auto_run_message">Por favor, asegúrese de que la aplicación pueda arrancar automáticamente, sino el reloj no podrá cargar las imágenes adecuadamente.</string>
     <string name="card_update">Nuevo</string>
     <string name="card_update_msg">Una nueva versión está disponible. (%1$s)</string>
@@ -47,8 +47,8 @@
     <string name="setting_check_update">Comprobar actualizaciones</string>
     <string name="pref_about">Acerca de..</string>
     <string name="pref_phone_show_tips_about_watch">Aviso cuando se esté operando el reloj</string>
-    <string name="pref_foreground_service">Foreground service</string>
-    <string name="pref_foreground_service_summary">Try to solve the problem of not being able to wake up in the background. Only recommended for Chinese systems.</string>
+    <string name="pref_foreground_service">Servicio en primer plano</string>
+    <string name="pref_foreground_service_summary">Ayuda a reactivar la aplicación en segundo plano. Solo se recomienda en sistemas chinos.</string>
     <string name="pref_title">Configuraciones</string>
 
     <string name="watch_operation_search_gallery_ing">Escaneando albums</string>
@@ -93,12 +93,33 @@
     <string name="notify_channel_send_result_name">Enviar resultado</string>
     <string name="notify_channel_send_result_description">Muestra el resultado del envio de fotos.</string>
     <string name="notify_channel_important_processing">Proceso importante</string>
-    <string name="notify_channel_important_processing_description">Show the high priority work being performed.</string>
-    <string name="notify_channel_foreground_name">Keep Foreground</string>
+    <string name="notify_channel_important_processing_description">Mostrar las tareas de alta prioridad en curso.</string>
+    <string name="notify_channel_foreground_name">Mantener en primer plano</string>
 
     <string name="notify_permission_title">Permisios requeridos</string>
     <string name="notify_permission_text">Haz tap en el teléfono para conceder permisos.</string>
     <string name="notify_upgrading">Migrando datos</string>
     <string name="notify_upgrading_content">No salgas para evitar pérdida de datos.</string>
-    <string name="notify_foreground_text">Feel free to hide this notification.</string>
+    <string name="notify_foreground_text">Puedes ocultar esta notificación.</string>
+    <string name="navup">Volver</string>
+    <string name="permission_grant">Permitir</string>
+    <string name="main_card_permission_title">Faltan permisos</string>
+    <string name="main_card_permission_message">Se requiere leer fotos. Recomendamos activar las notificaciones para seguir los envíos. El código abierto de Wear Gallery permite revisar el uso de los permisos.</string>
+    <string name="card_update_open_appstore">Tienda de aplicaciones</string>
+    <string name="card_update_open_url">Más información</string>
+    <string name="pref_category_regular">General</string>
+    <string name="pref_category_notification">Notificaciones</string>
+    <string name="pref_category_other">Otros</string>
+    <string name="pref_foreground_service_notification">Notificación del servicio en primer plano</string>
+    <string name="pref_notification_overall">Todas las notificaciones</string>
+    <string name="pref_notification_send_images_progress">Progreso del envío de fotos</string>
+    <string name="pref_notification_send_images_result">Resultado del envío de fotos</string>
+    <string name="pref_send_debug_log">Exportar registro de depuración</string>
+    <string name="pref_save_debug_log">Guardar registro como</string>
+    <string name="pref_export_debug_log_empty">Sin registro</string>
+    <string name="send_images_device_none">No hay relojes conectados con Wear Gallery instalado.</string>
+    <string name="send_images_permission_card_notification_title">Progreso y resultados</string>
+    <string name="send_images_permission_card_notification_message">Permite las notificaciones para ver el estado del envío.</string>
+    <string name="notify_foreground_hide_button">Ocultar</string>
+    <string name="notify_foreground_disable_button">Apagar</string>
 </resources>

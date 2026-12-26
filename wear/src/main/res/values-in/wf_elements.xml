@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">Kecerahan gambar AOD</string>
+  <string name="wf_animated_aod_freeze">Bekukan animasi di AOD</string>
+  <string name="wf_animated_aod_freeze_summary">Latar GIF/APNG dijeda saat siaga untuk menghemat daya</string>
+  <string name="wf_elements_editor">Elemen tampilan jam</string>
+  <string name="wf_elements_drag_hint">Seret untuk memindahkan</string>
+  <string name="wf_preview_aod">Pratinjau AOD</string>
+  <string name="wf_element_time">Jam digital (HH:mm)</string>
+  <string name="wf_element_time_seconds">Jam digital (HH:mm:ss)</string>
+  <string name="wf_element_date">Tanggal</string>
+  <string name="wf_element_weekday">Hari</string>
+  <string name="wf_element_battery">Baterai jam</string>
+  <string name="wf_element_weather">Cuaca / suhu</string>
+  <string name="wf_element_heart">Detak jantung</string>
+  <string name="wf_element_steps">Langkah</string>
+  <string name="wf_element_complication">Info jam lainnya</string>
+  <string name="wf_element_text">Teks khusus</string>
+  <string name="wf_element_add">Tambah elemen</string>
+  <string name="wf_element_select">Pilih elemen</string>
+  <string name="wf_element_selected">Dipilih %1$s</string>
+  <string name="wf_element_position">Posisi</string>
+  <string name="wf_element_size">Ukuran teks</string>
+  <string name="wf_element_color">Warna teks</string>
+  <string name="wf_element_font">Fon</string>
+  <string name="wf_element_edit_text">Edit teks</string>
+  <string name="wf_element_source">Pilih sumber data</string>
+  <string name="wf_element_hide_aod">Sembunyikan di AOD</string>
+  <string name="wf_element_show_aod">Tampilkan di AOD</string>
+  <string name="wf_element_delete">Hapus elemen</string>
+  <string name="wf_element_x">Horizontal</string>
+  <string name="wf_element_y">Vertikal</string>
+  <string name="wf_element_hex">Warna heksadesimal</string>
+  <string name="wf_element_source_unavailable">Pemilih sumber data tidak tersedia</string>
+  <string name="wf_elements_legacy">Pakai tata letak awal</string>
+  <string name="wf_elements_legacy_confirm">Hapus elemen khusus dan kembali ke tata letak awal?</string>
+  <string name="wf_elements_done">Selesai</string>
+  <string name="wf_font_sans">Sans serif</string>
+  <string name="wf_font_light">Tipis</string>
+  <string name="wf_font_medium">Sedang</string>
+  <string name="wf_font_bold">Tebal</string>
+  <string name="wf_font_condensed">Ramping</string>
+  <string name="wf_font_serif">Serif</string>
+  <string name="wf_font_italic">Serif miring</string>
+  <string name="wf_font_mono">Lebar tetap</string>
+  <string name="wf_element_hour">Jam</string>
+  <string name="wf_element_minute">Menit</string>
+  <string name="wf_element_am_pm">AM / PM</string>
+  <string name="wf_element_day">Tanggal</string>
+  <string name="wf_element_month">Bulan</string>
+  <string name="wf_element_year">Tahun</string>
+  <string name="wf_element_text_hint">Gunakan {h} {m} {y} {mo} {d} untuk waktu dan tanggal, {nl} untuk baris baru.</string>
+  <string name="wf_element_limit">Maksimal 12 elemen</string>
+  <string name="wf_element_delete_confirm">Hapus elemen %1$s?</string>
+  <string name="wf_background_copy_failed">Gagal memasang latar</string>
+  <string name="wf_element_month_day">Bulan / hari</string>
+  <string name="wf_element_countdown">Hitung mundur</string>
+  <string name="wf_element_alarm">Alarm berikutnya</string>
+  <string name="wf_daily">Atur ulang tiap hari</string>
+  <string name="wf_start_time">Mulai %1$s</string>
+  <string name="wf_end_time">Akhir %1$s</string>
+  <string name="wf_start_label">Mulai (24 h)</string>
+  <string name="wf_end_label">Akhir (24 h)</string>
+  <string name="wf_target_help">Setelah target, + menampilkan waktu berlalu hingga tengah malam. 00:00 menuju tengah malam berikutnya.</string>
+  <string name="wf_daily_help">Diatur ulang saat mulai, tetap nol setelah akhir. Waktu sama berarti sehari penuh. Akhir lebih awal berarti besok.</string>
+  <string name="wf_clock_seconds">Tampilkan detik saat aktif</string>
+  <string name="wf_zones">Jarum zona waktu</string>
+  <string name="wf_add_zone">Tambah zona waktu</string>
+  <string name="wf_change_zone">Pilih zona waktu</string>
+  <string name="wf_zone_enabled">Tampilkan jarum</string>
+  <string name="wf_zone_minute">Tambah jarum menit sewarna</string>
+  <string name="wf_zone_color">Warna jarum</string>
+  <string name="wf_hand_off">Nonaktif</string>
+  <string name="wf_remove_zone">Hapus zona waktu</string>
+  <string name="wf_remove_zone_confirm">Hapus jarum %1$s?</string>
+  <string name="wf_analog_hour_color">Warna jarum jam</string>
+  <string name="wf_analog_minute_color">Warna jarum menit</string>
+  <string name="wf_analog_second_color">Warna jarum detik</string>
+  <string name="wf_analog_hour_width">Lebar jarum jam (px)</string>
+  <string name="wf_analog_minute_width">Lebar jarum menit (px)</string>
+  <string name="wf_analog_second_width">Lebar jarum detik (px)</string>
+  <string name="wf_analog_hand_cap">Bentuk jarum</string>
+  <string name="wf_analog_show_second">Tampilkan jarum detik</string>
+  <string name="wf_analog_show_ticks">Tampilkan tanda jam</string>
+  <string name="wf_analog_show_detail_ticks">Tampilkan tanda menit</string>
+  <string-array name="wf_analog_color_entries">
+    <item>Otomatis dari gambar</item>
+    <item>Putih</item>
+    <item>Merah muda</item>
+    <item>Merah</item>
+    <item>Oranye</item>
+    <item>Kuning</item>
+    <item>Hijau</item>
+    <item>Sian</item>
+    <item>Biru</item>
+    <item>Ungu</item>
+    <item>Hitam</item>
+  </string-array>
+  <string name="wf_analog_tick_color">Warna tanda</string>
+  <string name="wf_analog_tick_style">Gaya tanda</string>
+  <string name="wf_analog_tick_length">Panjang tanda (px)</string>
+  <string name="wf_analog_tick_width">Lebar tanda (px)</string>
+  <string name="wf_analog_tick_dot_size">Jari-jari titik (px)</string>
+  <string name="wf_analog_tick_number_size">Ukuran angka (px)</string>
+  <string name="wf_analog_tick_number_font">Fon angka</string>
+  <string name="wf_analog_detail_tick_style">Gaya tanda menit</string>
+  <string name="wf_analog_detail_tick_length">Panjang tanda menit (px)</string>
+  <string name="wf_analog_detail_tick_width">Lebar tanda menit (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">Jari-jari titik menit (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>Garis</item>
+    <item>Titik</item>
+    <item>Angka</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>Garis</item>
+    <item>Titik</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>Sans serif</item>
+    <item>Tipis</item>
+    <item>Sedang</item>
+    <item>Tebal</item>
+    <item>Ramping</item>
+    <item>Serif</item>
+    <item>Lebar tetap</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>Bulat</item><item>Persegi</item><item>Runcing</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Afrika</item>
+        <item>Amerika</item>
+        <item>Antarktika</item>
+        <item>Arktik</item>
+        <item>Asia</item>
+        <item>Atlantik</item>
+        <item>Australia</item>
+        <item>Eropa</item>
+        <item>Samudra Hindia</item>
+        <item>Pasifik</item>
+    </string-array>
+</resources>

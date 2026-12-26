@@ -1,2 +1,4 @@
 <resources>
+    <string name="lib_language">App language</string>
+    <string name="lib_system_language">System default</string>
 </resources>

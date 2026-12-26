@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Pin và chuyển động</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Tiết kiệm pin · nhảy từng giây</item>
+    <item>Cân bằng · kim giây trôi</item>
+    <item>Hiệu năng cao · kim giây mượt hơn</item>
+  </string-array>
+</resources>

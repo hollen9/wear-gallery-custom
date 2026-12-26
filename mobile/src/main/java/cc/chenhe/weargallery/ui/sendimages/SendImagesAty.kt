@@ -18,7 +18,7 @@
 package cc.chenhe.weargallery.ui.sendimages
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
@@ -27,7 +27,7 @@ import cc.chenhe.weargallery.ui.theme.WearGalleryTheme
 import cc.chenhe.weargallery.utils.shouldUseOneColumnLayout
 
 
-class SendImagesAty : ComponentActivity() {
+class SendImagesAty : AppCompatActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

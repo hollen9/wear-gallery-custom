@@ -33,6 +33,7 @@
         <item quantity="one">%d картинка</item>
         <item quantity="few">%d картин</item>
         <item quantity="many">%d картин</item>
+        <item quantity="other">%d картин</item>
     </plurals>
 
     <string name="image_detail_title">Деталь</string>
@@ -42,6 +43,7 @@
         <item quantity="one">%d папка</item>
         <item quantity="few">%d папок</item>
         <item quantity="many">%d папок</item>
+        <item quantity="other">%d папок</item>
     </plurals>
 
     <string name="menu_send">Отправить на часы</string>
@@ -61,6 +63,7 @@
         <item quantity="one">%d картинка</item>
         <item quantity="few">%d картинок</item>
         <item quantity="many">%d картинок</item>
+        <item quantity="other">%d картинок</item>
     </plurals>
     <string name="send_images_directory">Целевой каталог</string>
     <string name="send_images_directory_default">По умолчанию</string>
@@ -100,4 +103,29 @@
     <string name="notify_permission_text">Нажмите чтобы предоставить разрешения.</string>
     <string name="notify_upgrading">Перенос Данных</string>
     <string name="notify_upgrading_content">Не завершайте процесс во избежание потери данных.</string>
+    <string name="navup">Назад</string>
+    <string name="permission_grant">Разрешить</string>
+    <string name="main_card_permission_title">Не хватает разрешений</string>
+    <string name="main_card_permission_message">Доступ к чтению фотографий обязателен. Рекомендуем уведомления для отслеживания отправки. Открытый код Wear Gallery позволяет проверить использование разрешений.</string>
+    <string name="card_update_open_appstore">Магазин приложений</string>
+    <string name="card_update_open_url">Узнать больше</string>
+    <string name="pref_category_regular">Общие</string>
+    <string name="pref_category_notification">Уведомления</string>
+    <string name="pref_category_other">Другое</string>
+    <string name="pref_foreground_service">Служба переднего плана</string>
+    <string name="pref_foreground_service_summary">Помогает приложению просыпаться в фоне. Рекомендуется только для китайских систем.</string>
+    <string name="pref_foreground_service_notification">Уведомление службы переднего плана</string>
+    <string name="pref_notification_overall">Все уведомления</string>
+    <string name="pref_notification_send_images_progress">Ход отправки фото</string>
+    <string name="pref_notification_send_images_result">Результат отправки фото</string>
+    <string name="pref_send_debug_log">Экспорт журнала отладки</string>
+    <string name="pref_save_debug_log">Сохранить журнал как</string>
+    <string name="pref_export_debug_log_empty">Нет записей</string>
+    <string name="send_images_device_none">Нет подключённых часов с Wear Gallery.</string>
+    <string name="send_images_permission_card_notification_title">Ход и результаты отправки</string>
+    <string name="send_images_permission_card_notification_message">Для отображения статуса отправки разрешите уведомления.</string>
+    <string name="notify_channel_foreground_name">Оставлять на переднем плане</string>
+    <string name="notify_foreground_text">Это уведомление можно скрыть.</string>
+    <string name="notify_foreground_hide_button">Скрыть</string>
+    <string name="notify_foreground_disable_button">Завершить</string>
 </resources>

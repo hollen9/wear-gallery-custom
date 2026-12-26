@@ -19,6 +19,7 @@ package cc.chenhe.weargallery.watchface
 
 import android.app.Activity
 import android.content.Context
+import cc.chenhe.weargallery.common.AppLanguage
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -94,6 +95,13 @@ class PreferenceFr : PreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preference_wf_main, rootKey)
+        findPreference<Preference>("app_language")?.apply {
+            summary = AppLanguage.summary(requireContext())
+            setOnPreferenceClickListener {
+                AppLanguage.show(requireContext())
+                true
+            }
+        }
 
         dimPreference = requireNotNull(findPreference("preference_watchface_dim"))
         elementsPreference = requireNotNull(findPreference("watchface_elements_editor"))

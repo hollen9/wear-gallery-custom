@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Енергія й рух</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Економія · крок за секунду</item>
+    <item>Баланс · плавна стрілка</item>
+    <item>Висока продуктивність · плавніший рух</item>
+  </string-array>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Daya dan gerakan</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Hemat daya · per detik</item>
+    <item>Seimbang · jarum halus</item>
+    <item>Performa tinggi · lebih halus</item>
+  </string-array>
+</resources>

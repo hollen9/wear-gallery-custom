@@ -41,7 +41,7 @@
         <item quantity="other">你真的要删除这%1$d个文件夹的图片吗？</item>
     </plurals>
     <string name="local_err_permission_title">错误</string>
-    <string name="local_err_permission_content">读写sd卡权限是扫描本地图片所必须的，请授予。</string>
+    <string name="local_err_permission_content">读写sd卡权限是扫描本地图片所必须的，请允許。</string>
     <string name="mobile_version_conflict">应用版本不一致</string>
     <string name="mobile_version_conflict_content">手表：%1$s\n手机：%2$s\n\n请安装相同或兼容版本的腕间图库。您可以扫码获取发布渠道。</string>
     <string name="mobile_load_gallery_err_tip">帮助</string>
@@ -88,7 +88,6 @@
     <string name="pick_image_folder">相册</string>
 
     <string name="wf_preference_title">表盘设置</string>
-    <string name="wf_preference_dim">微光模式下保留背景图</string>
     <string name="wf_preference_image">背景图片</string>
     <string name="wf_preference_type">时间样式</string>
     <string name="wf_preference_position">位置与大小</string>
@@ -119,7 +118,7 @@
     <string name="notify_channel_important_processing_description">显示正在执行的高优先级工作。</string>
 
     <string name="notify_permission_title">需要权限</string>
-    <string name="notify_permission_text">请点击并授予必要的权限。</string>
+    <string name="notify_permission_text">请点击并允許必要的权限。</string>
     <string name="notify_upgrade_title">升级中</string>
     <string name="notify_upgrade_text">腕间图库正在升级并迁移数据，请勿强行停止。</string>
 </resources>

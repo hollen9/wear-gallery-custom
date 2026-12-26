@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">AODの画像の明るさ</string>
+  <string name="wf_animated_aod_freeze">AODでアニメを停止</string>
+  <string name="wf_animated_aod_freeze_summary">省電力のため待機中はGIF・APNGを一時停止</string>
+  <string name="wf_elements_editor">文字盤のパーツ</string>
+  <string name="wf_elements_drag_hint">ドラッグして移動</string>
+  <string name="wf_preview_aod">AODをプレビュー</string>
+  <string name="wf_element_time">デジタル時計 (HH:mm)</string>
+  <string name="wf_element_time_seconds">デジタル時計 (HH:mm:ss)</string>
+  <string name="wf_element_date">日付</string>
+  <string name="wf_element_weekday">曜日</string>
+  <string name="wf_element_battery">時計の電池</string>
+  <string name="wf_element_weather">天気・気温</string>
+  <string name="wf_element_heart">心拍数</string>
+  <string name="wf_element_steps">歩数</string>
+  <string name="wf_element_complication">その他の情報</string>
+  <string name="wf_element_text">カスタムテキスト</string>
+  <string name="wf_element_add">パーツを追加</string>
+  <string name="wf_element_select">パーツを選択</string>
+  <string name="wf_element_selected">選択中：%1$s</string>
+  <string name="wf_element_position">位置</string>
+  <string name="wf_element_size">文字サイズ</string>
+  <string name="wf_element_color">文字色</string>
+  <string name="wf_element_font">フォント</string>
+  <string name="wf_element_edit_text">テキストを編集</string>
+  <string name="wf_element_source">データ元を選択</string>
+  <string name="wf_element_hide_aod">AODで非表示</string>
+  <string name="wf_element_show_aod">AODで表示</string>
+  <string name="wf_element_delete">パーツを削除</string>
+  <string name="wf_element_x">横位置</string>
+  <string name="wf_element_y">縦位置</string>
+  <string name="wf_element_hex">16進カラー</string>
+  <string name="wf_element_source_unavailable">データ元を選択できません</string>
+  <string name="wf_elements_legacy">元の配置に戻す</string>
+  <string name="wf_elements_legacy_confirm">追加したパーツを削除して元の配置に戻しますか？</string>
+  <string name="wf_elements_done">完了</string>
+  <string name="wf_font_sans">ゴシック</string>
+  <string name="wf_font_light">細字</string>
+  <string name="wf_font_medium">中太</string>
+  <string name="wf_font_bold">太字</string>
+  <string name="wf_font_condensed">長体</string>
+  <string name="wf_font_serif">明朝</string>
+  <string name="wf_font_italic">明朝斜体</string>
+  <string name="wf_font_mono">等幅</string>
+  <string name="wf_element_hour">時</string>
+  <string name="wf_element_minute">分</string>
+  <string name="wf_element_am_pm">午前・午後</string>
+  <string name="wf_element_day">日</string>
+  <string name="wf_element_month">月</string>
+  <string name="wf_element_year">年</string>
+  <string name="wf_element_text_hint">時刻と日付は {h} {m} {y} {mo} {d}、改行は {nl} を使います。</string>
+  <string name="wf_element_limit">最大12個まで</string>
+  <string name="wf_element_delete_confirm">%1$s を削除しますか？</string>
+  <string name="wf_background_copy_failed">背景を設定できません</string>
+  <string name="wf_element_month_day">月日</string>
+  <string name="wf_element_countdown">カウントダウン</string>
+  <string name="wf_element_alarm">次のアラーム</string>
+  <string name="wf_daily">毎日リセット</string>
+  <string name="wf_start_time">開始 %1$s</string>
+  <string name="wf_end_time">終了 %1$s</string>
+  <string name="wf_start_label">開始 (24 h)</string>
+  <string name="wf_end_label">終了 (24 h)</string>
+  <string name="wf_target_help">目標後は深夜まで + で経過時間を表示。00:00 は次の深夜が目標です。</string>
+  <string name="wf_daily_help">開始時にリセットし、終了後はゼロ。同時刻なら丸1日、終了が早ければ翌日です。</string>
+  <string name="wf_clock_seconds">点灯時に秒を表示</string>
+  <string name="wf_zones">別の時間帯の針</string>
+  <string name="wf_add_zone">時間帯を追加</string>
+  <string name="wf_change_zone">時間帯を選択</string>
+  <string name="wf_zone_enabled">針を表示</string>
+  <string name="wf_zone_minute">同色の分針を追加</string>
+  <string name="wf_zone_color">針の色</string>
+  <string name="wf_hand_off">オフ</string>
+  <string name="wf_remove_zone">時間帯を削除</string>
+  <string name="wf_remove_zone_confirm">%1$s の針を削除しますか？</string>
+  <string name="wf_analog_hour_color">時針の色</string>
+  <string name="wf_analog_minute_color">分針の色</string>
+  <string name="wf_analog_second_color">秒針の色</string>
+  <string name="wf_analog_hour_width">時針の太さ (px)</string>
+  <string name="wf_analog_minute_width">分針の太さ (px)</string>
+  <string name="wf_analog_second_width">秒針の太さ (px)</string>
+  <string name="wf_analog_hand_cap">針の形</string>
+  <string name="wf_analog_show_second">秒針を表示</string>
+  <string name="wf_analog_show_ticks">時目盛を表示</string>
+  <string name="wf_analog_show_detail_ticks">分目盛を表示</string>
+  <string-array name="wf_analog_color_entries">
+    <item>自動（画像から）</item>
+    <item>白</item>
+    <item>ピンク</item>
+    <item>赤</item>
+    <item>オレンジ</item>
+    <item>黄</item>
+    <item>緑</item>
+    <item>シアン</item>
+    <item>青</item>
+    <item>紫</item>
+    <item>黒</item>
+  </string-array>
+  <string name="wf_analog_tick_color">目盛の色</string>
+  <string name="wf_analog_tick_style">目盛の種類</string>
+  <string name="wf_analog_tick_length">目盛の長さ (px)</string>
+  <string name="wf_analog_tick_width">目盛の太さ (px)</string>
+  <string name="wf_analog_tick_dot_size">点の半径 (px)</string>
+  <string name="wf_analog_tick_number_size">数字のサイズ (px)</string>
+  <string name="wf_analog_tick_number_font">数字の書体</string>
+  <string name="wf_analog_detail_tick_style">分目盛の種類</string>
+  <string name="wf_analog_detail_tick_length">分目盛の長さ (px)</string>
+  <string name="wf_analog_detail_tick_width">分目盛の太さ (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">分目盛の点の半径 (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>線</item>
+    <item>点</item>
+    <item>数字</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>線</item>
+    <item>点</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>ゴシック</item>
+    <item>細字</item>
+    <item>中太</item>
+    <item>太字</item>
+    <item>長体</item>
+    <item>明朝</item>
+    <item>等幅</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>丸型</item><item>角型</item><item>先細り</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>アフリカ</item>
+        <item>アメリカ</item>
+        <item>南極</item>
+        <item>北極</item>
+        <item>アジア</item>
+        <item>大西洋</item>
+        <item>オーストラリア</item>
+        <item>ヨーロッパ</item>
+        <item>インド洋</item>
+        <item>太平洋</item>
+    </string-array>
+</resources>

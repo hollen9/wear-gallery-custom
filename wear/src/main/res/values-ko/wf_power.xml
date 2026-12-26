@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">전력 및 움직임</string>
+  <string-array name="wf_power_mode_entries">
+    <item>절전 · 1초씩 이동</item>
+    <item>균형 · 부드러운 초침</item>
+    <item>고성능 · 더 부드러운 초침</item>
+  </string-array>
+</resources>

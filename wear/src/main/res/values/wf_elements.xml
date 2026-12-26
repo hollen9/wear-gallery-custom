@@ -108,4 +108,28 @@
     <string-array name="wf_analog_detail_tick_style_values" translatable="false"><item>line</item><item>dot</item></string-array>
     <string-array name="wf_analog_tick_font_entries"><item>Sans serif</item><item>Light</item><item>Medium</item><item>Bold</item><item>Condensed</item><item>Serif</item><item>Monospace</item></string-array>
     <string-array name="wf_analog_tick_font_values" translatable="false"><item>SANS</item><item>LIGHT</item><item>MEDIUM</item><item>BOLD</item><item>CONDENSED</item><item>SERIF</item><item>MONO</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Africa</item>
+        <item>America</item>
+        <item>Antarctica</item>
+        <item>Arctic</item>
+        <item>Asia</item>
+        <item>Atlantic</item>
+        <item>Australia</item>
+        <item>Europe</item>
+        <item>Indian Ocean</item>
+        <item>Pacific</item>
+    </string-array>
+    <string-array name="wf_zone_region_ids" translatable="false">
+        <item>Africa</item>
+        <item>America</item>
+        <item>Antarctica</item>
+        <item>Arctic</item>
+        <item>Asia</item>
+        <item>Atlantic</item>
+        <item>Australia</item>
+        <item>Europe</item>
+        <item>Indian</item>
+        <item>Pacific</item>
+    </string-array>
 </resources>

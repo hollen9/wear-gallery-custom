@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Energia e movimento</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Economia · a cada segundo</item>
+    <item>Equilibrado · movimento suave</item>
+    <item>Alto desempenho · mais fluidez</item>
+  </string-array>
+</resources>

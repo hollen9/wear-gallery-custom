@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Énergie et mouvement</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Économie · seconde par seconde</item>
+    <item>Équilibré · aiguille fluide</item>
+    <item>Performances · très fluide</item>
+  </string-array>
+</resources>

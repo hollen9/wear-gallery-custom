@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">腕間圖庫</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">確認</string>
+    <string name="image_des">圖片</string>
+    <string name="date_format_nonyear">M月d日</string>
+    <string name="date_format_year">yyyy年M月d日</string>
+    <string name="date_format_full">yyyy年M月d日 HH:mm</string>
+    <string name="today">今天</string>
+    <string name="icon">圖示</string>
+    <string name="main_preference">進入設定</string>
+    <string name="main_legacy"><u>傳統頁面</u></string>
+    <string name="navup">返回</string>
+    <string name="permission_grant">允許</string>
+
+    <string name="nav_menu_images">圖片</string>
+    <string name="nav_menu_folders">相簿</string>
+
+    <string name="main_card_permission_title">無法正常工作</string>
+    <string name="main_card_permission_message">需要以下權限：\n- 存取儲存：讀取圖片（必須）\n- 傳送通知：顯示圖片傳送進度與結果（推薦）\n\n腕間圖庫是開放原始碼的應用程式，任何人都可以審查程式碼，我們不會濫用權限。</string>
+    <string name="main_card_intro">提示</string>
+    <string name="main_card_intro_msg">手機版現僅為手錶版服務，不再提供圖片瀏覽。\n您可以從其他應用中選取圖片點選分享，然後選擇「傳送到手錶」來啟用原先的批次傳送功能。</string>
+    <string name="main_card_tic">注意</string>
+    <string name="main_card_tic_msg">腕間圖庫已經不再支援 Ticwear 系統（不影響 Wear OS 的 TicWatch）。若您沒有 Wear OS 裝置建議解除安裝手機版應用，改用區域網傳輸功能。</string>
+    <string name="main_card_install_to_watch_title">安裝到手錶</string>
+    <string name="main_card_install_to_watch_message">從 Wear OS 開始，系統不再支援透過藍芽自動同步安裝應用，你必須手動從手錶應用程式商店安裝腕間圖庫。或者使用 ADB 來安裝。</string>
+    <string name="main_card_auto_run_title">自啟動</string>
+    <string name="main_card_auto_run_message">請務必允許本應用的自啟動（後臺執行）與關聯喚醒，否則手錶將無法正常載入圖片。\n請放心，腕間圖庫絕無任何惡意後臺駐留。</string>
+    <string name="card_update">新版本</string>
+    <string name="card_update_msg">發現新版本。(%1$s)</string>
+    <string name="card_update_open_appstore">應用程式商店</string>
+    <string name="card_update_open_url">瞭解詳情</string>
+
+    <string name="images_menu_check_all">選擇全部</string>
+    <string name="images_selected_none">選擇專案</string>
+    <string name="images_selected_num">已選擇 %1$d</string>
+    <plurals name="images_subtitle">
+        <item quantity="other">%d張圖片</item>
+    </plurals>
+
+    <string name="image_detail_title">詳細資訊</string>
+
+    <string name="folders_menu_list_style">列表樣式</string>
+    <plurals name="folders_subtitle">
+        <item quantity="other">%d 個資料夾</item>
+    </plurals>
+
+    <string name="menu_send">傳送到手錶</string>
+
+    <string name="setting_check_update">檢查更新</string>
+    <string name="pref_category_regular">常規</string>
+    <string name="pref_category_notification">通知</string>
+    <string name="pref_category_other">其他</string>
+    <string name="pref_about">關於</string>
+    <string name="pref_phone_show_tips_about_watch">手錶操作時手機提示</string>
+    <string name="pref_foreground_service">前臺服務</string>
+    <string name="pref_foreground_service_summary">嘗試解決無法後臺響應手錶請求的問題。只推薦中國系統開啟。</string>
+    <string name="pref_foreground_service_notification">前臺服務通知</string>
+    <string name="pref_title">設定</string>
+    <string name="pref_notification_overall">通知總開關</string>
+    <string name="pref_notification_send_images_progress">圖片傳送進度</string>
+    <string name="pref_notification_send_images_result">圖片傳送結果</string>
+    <string name="pref_send_debug_log">匯出除錯記錄</string>
+    <string name="pref_save_debug_log">儲存除錯記錄</string>
+    <string name="pref_export_debug_log_empty">無記錄</string>
+
+    <string name="watch_operation_search_gallery_ing">正在掃描相簿</string>
+    <string name="watch_operation_get_pics_list_ing">正在獲取圖片列表</string>
+    <string name="watch_operation_send_hd_picture_ing">正在傳輸高畫質圖</string>
+    <string name="watch_operation_send_hd_picture_fail">讀取高畫質圖失敗</string>
+
+    <string name="send_images_title">傳送到手錶</string>
+    <plurals name="send_images_subtitle">
+        <item quantity="other">%d張圖片</item>
+    </plurals>
+    <string name="send_images_directory">目標目錄</string>
+    <string name="send_images_directory_default">預設位置</string>
+    <string name="send_images_directory_description">手錶裝置上基於圖片媒體庫的相對目錄，留空儲存在預設目錄中。</string>
+    <string name="send_images_directory_invalid">目錄無效</string>
+    <string name="send_images_device">目標裝置</string>
+    <string name="send_images_device_none">未找到已連線且安裝腕間圖庫的手錶。</string>
+    <string name="send_images_select_device">請選擇目標裝置。若列表為空請確認：\n1. 手錶是否透過藍芽連線。\n2. 僅支援 Wear OS 裝置。\n3. 應用版本是否一致。</string>
+    <string name="send_images_permission_card_notification_title">傳送進度與結果</string>
+    <string name="send_images_permission_card_notification_message">需要通知欄權限以顯示傳送狀態。</string>
+    <string name="send_images_fail_cancel">傳送取消。</string>
+    <string name="send_images_fail_ack_failed">手錶確認失敗。</string>
+    <string name="send_images_fail_file_not_found">圖片檔案不存在。</string>
+    <string name="send_images_fail_io">通訊通道異常。</string>
+    <string name="send_images_fail_size_mismatch">圖片大小不匹配。</string>
+    <string name="send_images_fail_no_response">手錶無響應。</string>
+    <string name="send_images_fail_unknown">未知異常。</string>
+
+    <string name="notify_send_images_title">正在傳送圖片 %1$d/%2$d</string>
+    <string name="notify_send_images_success_title">圖片傳送完畢</string>
+    <string name="notify_send_images_success_content">已成功傳送%1$d張圖片。</string>
+    <string name="notify_send_images_failed_title">圖片傳送出錯</string>
+    <string name="notify_send_images_failed_content">%1$s 已傳送:%2$d張</string>
+
+    <string name="share_image_label">傳送到手錶</string>
+
+    <string name="about_slogan">現代化的開源手錶相簿</string>
+    <string name="about_licence">開源許可證</string>
+
+    <string name="notify_channel_permission_name">無權操作</string>
+    <string name="notify_channel_permission_description">當沒有權限完成請求時的提示。</string>
+    <string name="notify_channel_sending_name">傳送圖片</string>
+    <string name="notify_channel_sending_description">顯示傳送圖片的進度。</string>
+    <string name="notify_channel_send_result_name">圖片傳送結果</string>
+    <string name="notify_channel_send_result_description">顯示傳送圖片的結果。</string>
+    <string name="notify_channel_important_processing">重要的處理</string>
+    <string name="notify_channel_important_processing_description">顯示正在執行的高優先順序工作。</string>
+    <string name="notify_channel_foreground_name">保持前臺</string>
+
+    <string name="notify_permission_title">需要權限</string>
+    <string name="notify_permission_text">請在手機點選並允許必要的權限。</string>
+    <string name="notify_upgrading">正在遷移資料</string>
+    <string name="notify_upgrading_content">請勿強制結束程序以免資料丟失。</string>
+    <string name="notify_foreground_text">僅用於保活，可隱藏此通知。</string>
+    <string name="notify_foreground_hide_button">隱藏通知</string>
+    <string name="notify_foreground_disable_button">關閉後臺</string>
+
+    <string name="tip">提示</string>
+</resources>

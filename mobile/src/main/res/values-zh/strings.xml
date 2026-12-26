@@ -11,7 +11,7 @@
     <string name="main_preference">进入设置</string>
     <string name="main_legacy"><u>传统页面</u></string>
     <string name="navup">返回</string>
-    <string name="permission_grant">授予</string>
+    <string name="permission_grant">允許</string>
 
     <string name="nav_menu_images">图片</string>
     <string name="nav_menu_folders">相册</string>
@@ -112,7 +112,7 @@
     <string name="notify_channel_foreground_name">保持前台</string>
 
     <string name="notify_permission_title">需要权限</string>
-    <string name="notify_permission_text">请在手机点击并授予必要的权限。</string>
+    <string name="notify_permission_text">请在手机点击并允許必要的权限。</string>
     <string name="notify_upgrading">正在迁移数据</string>
     <string name="notify_upgrading_content">请勿强制结束进程以免数据丢失。</string>
     <string name="notify_foreground_text">仅用于保活，可隐藏此通知。</string>

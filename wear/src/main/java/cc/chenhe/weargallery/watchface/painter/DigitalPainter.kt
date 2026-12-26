@@ -31,6 +31,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import cc.chenhe.weargallery.common.AppLanguage
 import cc.chenhe.weargallery.uilts.*
 import cc.chenhe.weargallery.watchface.ITimeHolder
 import cc.chenhe.weargallery.watchface.FaceData
@@ -202,6 +203,9 @@ class DigitalPainter(
     fun elementAt(px: Float, py: Float): FaceElement? =
         elements?.lastOrNull { elementBounds[it.id]?.contains(px, py) == true }
 
+    private val displayLocale: Locale
+        get() = AppLanguage.displayLocale(context)
+
     private fun drawElement(canvas: Canvas, element: FaceElement, ghost: Boolean) {
         val text = when (element.kind) {
             ElementKind.TIME, ElementKind.TIME_SECONDS -> {
@@ -212,14 +216,14 @@ class DigitalPainter(
             }
             ElementKind.HOUR -> tagParser.parseString(TIME_TAG_HOUR).orEmpty()
             ElementKind.MINUTE -> tagParser.parseString(TIME_TAG_MIN).orEmpty()
-            ElementKind.AM_PM -> SimpleDateFormat("a", Locale.getDefault()).format(calendar.time)
+            ElementKind.AM_PM -> SimpleDateFormat("a", displayLocale).format(calendar.time)
             ElementKind.DAY -> tagParser.parseString(TIME_TAG_DAY).orEmpty()
             ElementKind.MONTH -> tagParser.parseString(TIME_TAG_MONTH).orEmpty()
             ElementKind.YEAR -> tagParser.parseString(TIME_TAG_YEAR).orEmpty()
-            ElementKind.DATE -> java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(calendar.time)
-            ElementKind.WEEKDAY -> SimpleDateFormat("EEEE", Locale.getDefault()).format(calendar.time)
+            ElementKind.DATE -> java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, displayLocale).format(calendar.time)
+            ElementKind.WEEKDAY -> SimpleDateFormat("EEEE", displayLocale).format(calendar.time)
             ElementKind.MONTH_DAY -> String.format(
-                Locale.getDefault(), "%d/%d",
+                displayLocale, "%d/%d",
                 calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH)
             )
             ElementKind.COUNTDOWN -> requireNotNull(element.countdown).text(calendar, isInAmbientMode)

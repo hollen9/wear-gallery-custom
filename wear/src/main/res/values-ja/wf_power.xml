@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">電力と動き</string>
+  <string-array name="wf_power_mode_entries">
+    <item>省電力・秒針は1秒刻み</item>
+    <item>バランス・滑らかな秒針</item>
+    <item>高性能・より滑らかな秒針</item>
+  </string-array>
+</resources>

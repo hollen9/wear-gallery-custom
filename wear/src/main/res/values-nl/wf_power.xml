@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Energie en beweging</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Zuinig · per seconde</item>
+    <item>Gebalanceerd · vloeiend</item>
+    <item>Hoge prestaties · extra vloeiend</item>
+  </string-array>
+</resources>

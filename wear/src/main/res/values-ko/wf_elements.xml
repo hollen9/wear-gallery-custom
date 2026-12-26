@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">AOD 이미지 밝기</string>
+  <string name="wf_animated_aod_freeze">AOD에서 애니메이션 정지</string>
+  <string name="wf_animated_aod_freeze_summary">절전을 위해 대기 중 GIF/APNG 배경 일시 정지</string>
+  <string name="wf_elements_editor">워치 페이스 요소</string>
+  <string name="wf_elements_drag_hint">드래그하여 이동</string>
+  <string name="wf_preview_aod">AOD 미리보기</string>
+  <string name="wf_element_time">디지털 시계 (HH:mm)</string>
+  <string name="wf_element_time_seconds">디지털 시계 (HH:mm:ss)</string>
+  <string name="wf_element_date">날짜</string>
+  <string name="wf_element_weekday">요일</string>
+  <string name="wf_element_battery">시계 배터리</string>
+  <string name="wf_element_weather">날씨 및 기온</string>
+  <string name="wf_element_heart">심박수</string>
+  <string name="wf_element_steps">걸음 수</string>
+  <string name="wf_element_complication">기타 시계 정보</string>
+  <string name="wf_element_text">사용자 지정 텍스트</string>
+  <string name="wf_element_add">요소 추가</string>
+  <string name="wf_element_select">요소 선택</string>
+  <string name="wf_element_selected">선택한 요소 %1$s</string>
+  <string name="wf_element_position">위치</string>
+  <string name="wf_element_size">글자 크기</string>
+  <string name="wf_element_color">글자 색상</string>
+  <string name="wf_element_font">글꼴</string>
+  <string name="wf_element_edit_text">텍스트 편집</string>
+  <string name="wf_element_source">데이터 소스 선택</string>
+  <string name="wf_element_hide_aod">AOD에서 숨기기</string>
+  <string name="wf_element_show_aod">AOD에 표시</string>
+  <string name="wf_element_delete">요소 삭제</string>
+  <string name="wf_element_x">가로</string>
+  <string name="wf_element_y">세로</string>
+  <string name="wf_element_hex">16진수 색상</string>
+  <string name="wf_element_source_unavailable">데이터 소스를 선택할 수 없습니다</string>
+  <string name="wf_elements_legacy">기본 배치 사용</string>
+  <string name="wf_elements_legacy_confirm">사용자 지정 요소를 삭제하고 기본 배치로 돌아갈까요?</string>
+  <string name="wf_elements_done">완료</string>
+  <string name="wf_font_sans">고딕</string>
+  <string name="wf_font_light">가늘게</string>
+  <string name="wf_font_medium">중간</string>
+  <string name="wf_font_bold">굵게</string>
+  <string name="wf_font_condensed">좁게</string>
+  <string name="wf_font_serif">명조</string>
+  <string name="wf_font_italic">명조 기울임</string>
+  <string name="wf_font_mono">고정폭</string>
+  <string name="wf_element_hour">시</string>
+  <string name="wf_element_minute">분</string>
+  <string name="wf_element_am_pm">오전 / 오후</string>
+  <string name="wf_element_day">일</string>
+  <string name="wf_element_month">월</string>
+  <string name="wf_element_year">년</string>
+  <string name="wf_element_text_hint">시간과 날짜는 {h} {m} {y} {mo} {d}, 줄바꿈은 {nl} 사용</string>
+  <string name="wf_element_limit">최대 12개</string>
+  <string name="wf_element_delete_confirm">%1$s 요소를 삭제할까요?</string>
+  <string name="wf_background_copy_failed">배경 설정 실패</string>
+  <string name="wf_element_month_day">월 / 일</string>
+  <string name="wf_element_countdown">카운트다운</string>
+  <string name="wf_element_alarm">다음 알람</string>
+  <string name="wf_daily">매일 초기화</string>
+  <string name="wf_start_time">시작 %1$s</string>
+  <string name="wf_end_time">종료 %1$s</string>
+  <string name="wf_start_label">시작 (24 h)</string>
+  <string name="wf_end_label">종료 (24 h)</string>
+  <string name="wf_target_help">목표 이후 자정까지 +로 경과 시간을 표시합니다. 00:00은 다음 자정입니다.</string>
+  <string name="wf_daily_help">시작 시 초기화되고 종료 후 0을 유지합니다. 같으면 하루, 종료가 빠르면 다음 날입니다.</string>
+  <string name="wf_clock_seconds">화면이 켜지면 초 표시</string>
+  <string name="wf_zones">시간대별 바늘</string>
+  <string name="wf_add_zone">시간대 추가</string>
+  <string name="wf_change_zone">시간대 선택</string>
+  <string name="wf_zone_enabled">바늘 표시</string>
+  <string name="wf_zone_minute">같은 색 분침 추가</string>
+  <string name="wf_zone_color">바늘 색상</string>
+  <string name="wf_hand_off">끔</string>
+  <string name="wf_remove_zone">시간대 삭제</string>
+  <string name="wf_remove_zone_confirm">%1$s 바늘을 삭제할까요?</string>
+  <string name="wf_analog_hour_color">시침 색상</string>
+  <string name="wf_analog_minute_color">분침 색상</string>
+  <string name="wf_analog_second_color">초침 색상</string>
+  <string name="wf_analog_hour_width">시침 두께 (px)</string>
+  <string name="wf_analog_minute_width">분침 두께 (px)</string>
+  <string name="wf_analog_second_width">초침 두께 (px)</string>
+  <string name="wf_analog_hand_cap">바늘 모양</string>
+  <string name="wf_analog_show_second">초침 표시</string>
+  <string name="wf_analog_show_ticks">시간 눈금 표시</string>
+  <string name="wf_analog_show_detail_ticks">분 눈금 표시</string>
+  <string-array name="wf_analog_color_entries">
+    <item>자동(이미지)</item>
+    <item>흰색</item>
+    <item>분홍</item>
+    <item>빨강</item>
+    <item>주황</item>
+    <item>노랑</item>
+    <item>초록</item>
+    <item>청록</item>
+    <item>파랑</item>
+    <item>보라</item>
+    <item>검정</item>
+  </string-array>
+  <string name="wf_analog_tick_color">눈금 색상</string>
+  <string name="wf_analog_tick_style">눈금 모양</string>
+  <string name="wf_analog_tick_length">눈금 길이 (px)</string>
+  <string name="wf_analog_tick_width">눈금 두께 (px)</string>
+  <string name="wf_analog_tick_dot_size">점 반경 (px)</string>
+  <string name="wf_analog_tick_number_size">숫자 크기 (px)</string>
+  <string name="wf_analog_tick_number_font">숫자 글꼴</string>
+  <string name="wf_analog_detail_tick_style">분 눈금 모양</string>
+  <string name="wf_analog_detail_tick_length">분 눈금 길이 (px)</string>
+  <string name="wf_analog_detail_tick_width">분 눈금 두께 (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">분 눈금 반경 (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>선</item>
+    <item>점</item>
+    <item>숫자</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>선</item>
+    <item>점</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>고딕</item>
+    <item>가늘게</item>
+    <item>중간</item>
+    <item>굵게</item>
+    <item>좁게</item>
+    <item>명조</item>
+    <item>고정폭</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>원형</item><item>사각형</item><item>뾰족하게</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>아프리카</item>
+        <item>아메리카</item>
+        <item>남극</item>
+        <item>북극</item>
+        <item>아시아</item>
+        <item>대서양</item>
+        <item>오스트레일리아</item>
+        <item>유럽</item>
+        <item>인도양</item>
+        <item>태평양</item>
+    </string-array>
+</resources>

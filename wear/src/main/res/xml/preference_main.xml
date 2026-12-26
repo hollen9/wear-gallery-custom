@@ -6,6 +6,10 @@
         app:title="@string/drawer_explore" />
 
     <Preference
+        app:key="app_language"
+        app:title="@string/lib_language" />
+
+    <Preference
         app:icon="@drawable/ic_pref_display"
         app:key="preference_display"
         app:title="@string/preference_display" />

@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">Beeldhelderheid AOD</string>
+  <string name="wf_animated_aod_freeze">Animatie stoppen in AOD</string>
+  <string name="wf_animated_aod_freeze_summary">Pauzeer GIF/APNG in rust om stroom te besparen</string>
+  <string name="wf_elements_editor">Wijzerplaatelementen</string>
+  <string name="wf_elements_drag_hint">Sleep om te verplaatsen</string>
+  <string name="wf_preview_aod">AOD-voorbeeld</string>
+  <string name="wf_element_time">Digitale klok (HH:mm)</string>
+  <string name="wf_element_time_seconds">Digitale klok (HH:mm:ss)</string>
+  <string name="wf_element_date">Datum</string>
+  <string name="wf_element_weekday">Weekdag</string>
+  <string name="wf_element_battery">Batterij horloge</string>
+  <string name="wf_element_weather">Weer en temperatuur</string>
+  <string name="wf_element_heart">Hartslag</string>
+  <string name="wf_element_steps">Stappen</string>
+  <string name="wf_element_complication">Overige gegevens</string>
+  <string name="wf_element_text">Eigen tekst</string>
+  <string name="wf_element_add">Element toevoegen</string>
+  <string name="wf_element_select">Element kiezen</string>
+  <string name="wf_element_selected">Gekozen %1$s</string>
+  <string name="wf_element_position">Positie</string>
+  <string name="wf_element_size">Tekstgrootte</string>
+  <string name="wf_element_color">Tekstkleur</string>
+  <string name="wf_element_font">Lettertype</string>
+  <string name="wf_element_edit_text">Tekst bewerken</string>
+  <string name="wf_element_source">Gegevensbron kiezen</string>
+  <string name="wf_element_hide_aod">Verbergen in AOD</string>
+  <string name="wf_element_show_aod">Tonen in AOD</string>
+  <string name="wf_element_delete">Element verwijderen</string>
+  <string name="wf_element_x">Horizontaal</string>
+  <string name="wf_element_y">Verticaal</string>
+  <string name="wf_element_hex">Hexkleur</string>
+  <string name="wf_element_source_unavailable">Bronkeuze niet beschikbaar</string>
+  <string name="wf_elements_legacy">Originele indeling</string>
+  <string name="wf_elements_legacy_confirm">Eigen elementen verwijderen en de oorspronkelijke indeling herstellen?</string>
+  <string name="wf_elements_done">Klaar</string>
+  <string name="wf_font_sans">Schreefloos</string>
+  <string name="wf_font_light">Licht</string>
+  <string name="wf_font_medium">Gemiddeld</string>
+  <string name="wf_font_bold">Vet</string>
+  <string name="wf_font_condensed">Smal</string>
+  <string name="wf_font_serif">Met schreef</string>
+  <string name="wf_font_italic">Cursief met schreef</string>
+  <string name="wf_font_mono">Vaste breedte</string>
+  <string name="wf_element_hour">Uur</string>
+  <string name="wf_element_minute">Minuut</string>
+  <string name="wf_element_am_pm">AM / PM</string>
+  <string name="wf_element_day">Dag van de maand</string>
+  <string name="wf_element_month">Maand</string>
+  <string name="wf_element_year">Jaar</string>
+  <string name="wf_element_text_hint">Gebruik {h} {m} {y} {mo} {d} voor tijd en datum en {nl} voor een nieuwe regel.</string>
+  <string name="wf_element_limit">Maximaal 12 elementen</string>
+  <string name="wf_element_delete_confirm">Element %1$s verwijderen?</string>
+  <string name="wf_background_copy_failed">Achtergrond instellen mislukt</string>
+  <string name="wf_element_month_day">Maand / dag</string>
+  <string name="wf_element_countdown">Aftellen</string>
+  <string name="wf_element_alarm">Volgend alarm</string>
+  <string name="wf_daily">Dagelijks herstarten</string>
+  <string name="wf_start_time">Begin %1$s</string>
+  <string name="wf_end_time">Einde %1$s</string>
+  <string name="wf_start_label">Begin (24 h)</string>
+  <string name="wf_end_label">Einde (24 h)</string>
+  <string name="wf_target_help">Na de doeltijd toont + de verstreken tijd tot middernacht. 00:00 telt af tot de volgende middernacht.</string>
+  <string name="wf_daily_help">Herstart bij aanvang, blijft na afloop op nul. Gelijke tijden duren een dag. Een eerder einde valt morgen.</string>
+  <string name="wf_clock_seconds">Seconden bij actief scherm</string>
+  <string name="wf_zones">Tijdzonewijzers</string>
+  <string name="wf_add_zone">Tijdzone toevoegen</string>
+  <string name="wf_change_zone">Tijdzone kiezen</string>
+  <string name="wf_zone_enabled">Wijzers tonen</string>
+  <string name="wf_zone_minute">Minuutwijzer in dezelfde kleur</string>
+  <string name="wf_zone_color">Wijzerkleur</string>
+  <string name="wf_hand_off">Uit</string>
+  <string name="wf_remove_zone">Tijdzone verwijderen</string>
+  <string name="wf_remove_zone_confirm">Wijzers voor %1$s verwijderen?</string>
+  <string name="wf_analog_hour_color">Kleur uurwijzer</string>
+  <string name="wf_analog_minute_color">Kleur minuutwijzer</string>
+  <string name="wf_analog_second_color">Kleur secondewijzer</string>
+  <string name="wf_analog_hour_width">Breedte uurwijzer (px)</string>
+  <string name="wf_analog_minute_width">Breedte minuutwijzer (px)</string>
+  <string name="wf_analog_second_width">Breedte secondewijzer (px)</string>
+  <string name="wf_analog_hand_cap">Wijzervorm</string>
+  <string name="wf_analog_show_second">Secondewijzer tonen</string>
+  <string name="wf_analog_show_ticks">Uurmarkeringen tonen</string>
+  <string name="wf_analog_show_detail_ticks">Minuutmarkeringen tonen</string>
+  <string-array name="wf_analog_color_entries">
+    <item>Automatisch uit afbeelding</item>
+    <item>Wit</item>
+    <item>Roze</item>
+    <item>Rood</item>
+    <item>Oranje</item>
+    <item>Geel</item>
+    <item>Groen</item>
+    <item>Cyaan</item>
+    <item>Blauw</item>
+    <item>Paars</item>
+    <item>Zwart</item>
+  </string-array>
+  <string name="wf_analog_tick_color">Kleur markeringen</string>
+  <string name="wf_analog_tick_style">Stijl markeringen</string>
+  <string name="wf_analog_tick_length">Lengte markeringen (px)</string>
+  <string name="wf_analog_tick_width">Breedte markeringen (px)</string>
+  <string name="wf_analog_tick_dot_size">Straal stippen (px)</string>
+  <string name="wf_analog_tick_number_size">Cijfergrootte (px)</string>
+  <string name="wf_analog_tick_number_font">Cijferlettertype</string>
+  <string name="wf_analog_detail_tick_style">Stijl minuutmarkeringen</string>
+  <string name="wf_analog_detail_tick_length">Lengte minuutmarkeringen (px)</string>
+  <string name="wf_analog_detail_tick_width">Breedte minuutmarkeringen (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">Straal minuutstippen (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>Lijn</item>
+    <item>Stip</item>
+    <item>Getal</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>Lijn</item>
+    <item>Stip</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>Schreefloos</item>
+    <item>Licht</item>
+    <item>Gemiddeld</item>
+    <item>Vet</item>
+    <item>Smal</item>
+    <item>Met schreef</item>
+    <item>Vaste breedte</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>Rond</item><item>Vierkant</item><item>Puntig</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Afrika</item>
+        <item>Amerika</item>
+        <item>Antarctica</item>
+        <item>Noordpool</item>
+        <item>Azië</item>
+        <item>Atlantische Oceaan</item>
+        <item>Australië</item>
+        <item>Europa</item>
+        <item>Indische Oceaan</item>
+        <item>Stille Oceaan</item>
+    </string-array>
+</resources>

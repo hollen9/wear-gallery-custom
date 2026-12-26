@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Energie und Bewegung</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Sparmodus · Sekundentakt</item>
+    <item>Ausgewogen · fließend</item>
+    <item>Hohe Leistung · besonders flüssig</item>
+  </string-array>
+</resources>

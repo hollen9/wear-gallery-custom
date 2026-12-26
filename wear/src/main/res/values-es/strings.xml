@@ -11,28 +11,28 @@
 
     <string name="intro_gif_title">GIF</string>
     <string name="intro_gif_content">Soportado :)</string>
-    <string name="intro_lan_title">Transferencia por cable</string>
+    <string name="intro_lan_title">Transferencia por red local</string>
     <string name="intro_lan_content">Nos gusta iOS</string>
-    <string name="intro_wf_title">WATCH FACE</string>
+    <string name="intro_wf_title">Esfera</string>
     <string name="intro_wf_content">Imagen personalizada</string>
-    <string name="intro_os_title">OpenSource</string>
+    <string name="intro_os_title">Código abierto</string>
     <string name="intro_os_content">en GitHub:\nwear-gallery</string>
 
     <string name="drawer_local_gallery">En el reloj</string>
     <string name="drawer_phone_gallery">En el teléfono</string>
     <string name="drawer_explore">Explorar</string>
 
-    <string name="fr_whether_show_phone_image_title">Phone Pics</string>
-    <string name="fr_whether_show_phone_image_text">To use real-time phone pictures feature, you need to install Wear Gallery on your paired Android phone.\n\nOtherwise you can continue to use other features of the application, such as using wifi to transfer pictures.\n\nYou can change your decision later in settings.</string>
-    <string name="fr_whether_show_phone_image_enable">Enable</string>
-    <string name="fr_whether_show_phone_image_disable">Disable</string>
+    <string name="fr_whether_show_phone_image_title">Fotos del teléfono</string>
+    <string name="fr_whether_show_phone_image_text">Instala Wear Gallery en el móvil Android vinculado para ver fotos en tiempo real. Puedes usar otras funciones como el envío por Wi-Fi y cambiar esta opción en ajustes.</string>
+    <string name="fr_whether_show_phone_image_enable">Activar</string>
+    <string name="fr_whether_show_phone_image_disable">Desactivar</string>
 
     <string name="image_operation_rotate_left">Girar a la izq</string>
     <string name="image_operation_rotate_right">Girar a la dcha</string>
     <string name="image_operation_hd">Cargar HD</string>
     <string name="image_operation_delete">Borrar</string>
-    <string name="image_detail_zoom_in">Zoom in</string>
-    <string name="image_detail_zoom_out">Zoom out</string>
+    <string name="image_detail_zoom_in">Ampliar</string>
+    <string name="image_detail_zoom_out">Reducir</string>
 
     <string name="local_title_selection">%1$d comprobada/s</string>
     <plurals name="local_delete_images_confirm">
@@ -48,7 +48,7 @@
     <string name="mobile_version_conflict">Versión no reconocida</string>
     <string name="mobile_version_conflict_content">Reloj:\t%1$s\nTeléfono:\t%2$s\n\nPor favor instale las mismas versiones en reloj y teléfono de Wear Gallery. Puedes escanear el código QR para ir al sitio.</string>
     <string name="mobile_load_gallery_err_tip">Ayuda</string>
-    <string name="mobile_load_gallery_err_content">- Sólo para teléfonos Android; Los teléfonos iOS necesitan transferir datos mediante cable.\n- Wear Gallery tiene que instalarse en el teléfono (desde la Google Play Store o escaneando el código QR de abajo).\n- Por favor compruebe su conexión Wear OS.\n- Asegúrses que las versiones del teléfono y reloj sean las mismas.</string>
+    <string name="mobile_load_gallery_err_content">- Sólo para teléfonos Android; Los teléfonos iOS necesitan transferir datos por red local.\n- Wear Gallery tiene que instalarse en el teléfono (desde la Google Play Store o escaneando el código QR de abajo).\n- Por favor compruebe su conexión Wear OS.\n- Asegúrses que las versiones del teléfono y reloj sean las mismas.</string>
 
     <string name="image_detail_load_ing">Cargando..</string>
     <string name="image_detail_load_hd_ing">Cargando HD..</string>
@@ -57,13 +57,13 @@
 
     <string name="preference_display">Mostrar</string>
     <string name="preference_always_on">Mantener pantalla encendida</string>
-    <string name="preference_always_on_summary">Only when displaying pictures in full screen.</string>
+    <string name="preference_always_on_summary">Solo al ver fotos a pantalla completa.</string>
     <string name="preference_show_phone_images">Mostrar página del teléfono</string>
     <string name="preference_transfer">Transferir</string>
     <string name="preference_transfer_lan">Cable</string>
     <string name="preference_transfer_net">Internet</string>
     <string name="preference_transfer_disclaimer">Descargo de responsiabildad</string>
-    <string name="preference_transfer_disclaimer_content"># Transferencia por cable\n1. Asegúrese que el cable está conectado correctamente.\n2. Esta app manda datos sin proteger y pueden ser capturados por alguien que esté en la misma red.</string>
+    <string name="preference_transfer_disclaimer_content"># Transferencia por red local\n1. Asegúrese que el cable está conectado correctamente.\n2. Esta app manda datos sin proteger y pueden ser capturados por alguien que esté en la misma red.</string>
     <string name="preference_about">Acerca de..</string>
 
     <string name="about_licence">Licencias</string>
@@ -90,13 +90,13 @@
     <string name="pick_image_all">Todo</string>
     <string name="pick_image_folder">Álbum</string>
 
-    <string name="wf_preference_title">Watch Face</string>
-    <string name="wf_preference_dim">Display in dim mode</string>
+    <string name="wf_preference_title">Esfera</string>
+    <string name="wf_preference_dim">Mostrar en reposo</string>
     <string name="wf_preference_image">Fondo</string>
     <string name="wf_preference_type">Estilo</string>
     <string name="wf_preference_position">Posición &amp; Tamaño</string>
     <string name="wf_preference_format">Formato de hora</string>
-    <string name="wf_preference_format_reset">RESET</string>
+    <string name="wf_preference_format_reset">RESTABLECER</string>
     <string name="wf_preference_format_reset_done">HECHO</string>
     <string-array name="wf_preference_type_entries">
         <item>Analog</item>
@@ -125,4 +125,5 @@
     <string name="notify_upgrade_title">Actualizando</string>
     <string name="notify_upgrade_text">Wear Gallery se está actualizando y migrando datos. No salga y pare la app.</string>
 
+    <string name="wf_dim_dialog">Si la imagen parpadea en reposo, prueba con una foto con menos tonos grises.</string>
 </resources>

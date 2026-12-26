@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">ความสว่างภาพ AOD</string>
+  <string name="wf_animated_aod_freeze">หยุดภาพเคลื่อนไหวใน AOD</string>
+  <string name="wf_animated_aod_freeze_summary">พักพื้นหลัง GIF/APNG ขณะพักหน้าจอเพื่อประหยัดไฟ</string>
+  <string name="wf_elements_editor">องค์ประกอบหน้าปัด</string>
+  <string name="wf_elements_drag_hint">ลากเพื่อย้าย</string>
+  <string name="wf_preview_aod">ดูตัวอย่าง AOD</string>
+  <string name="wf_element_time">นาฬิกาดิจิทัล (HH:mm)</string>
+  <string name="wf_element_time_seconds">นาฬิกาดิจิทัล (HH:mm:ss)</string>
+  <string name="wf_element_date">วันที่</string>
+  <string name="wf_element_weekday">วันในสัปดาห์</string>
+  <string name="wf_element_battery">แบตเตอรี่นาฬิกา</string>
+  <string name="wf_element_weather">อากาศและอุณหภูมิ</string>
+  <string name="wf_element_heart">อัตราหัวใจ</string>
+  <string name="wf_element_steps">จำนวนก้าว</string>
+  <string name="wf_element_complication">ข้อมูลนาฬิกาอื่น</string>
+  <string name="wf_element_text">ข้อความกำหนดเอง</string>
+  <string name="wf_element_add">เพิ่มองค์ประกอบ</string>
+  <string name="wf_element_select">เลือกองค์ประกอบ</string>
+  <string name="wf_element_selected">เลือก %1$s</string>
+  <string name="wf_element_position">ตำแหน่ง</string>
+  <string name="wf_element_size">ขนาดข้อความ</string>
+  <string name="wf_element_color">สีข้อความ</string>
+  <string name="wf_element_font">แบบอักษร</string>
+  <string name="wf_element_edit_text">แก้ไขข้อความ</string>
+  <string name="wf_element_source">เลือกแหล่งข้อมูล</string>
+  <string name="wf_element_hide_aod">ซ่อนใน AOD</string>
+  <string name="wf_element_show_aod">แสดงใน AOD</string>
+  <string name="wf_element_delete">ลบองค์ประกอบ</string>
+  <string name="wf_element_x">แนวนอน</string>
+  <string name="wf_element_y">แนวตั้ง</string>
+  <string name="wf_element_hex">สีฐานสิบหก</string>
+  <string name="wf_element_source_unavailable">เลือกแหล่งข้อมูลไม่ได้</string>
+  <string name="wf_elements_legacy">ใช้ผังเดิม</string>
+  <string name="wf_elements_legacy_confirm">ลบองค์ประกอบที่เพิ่มและใช้ผังเดิมไหม</string>
+  <string name="wf_elements_done">เสร็จ</string>
+  <string name="wf_font_sans">ไม่มีเชิง</string>
+  <string name="wf_font_light">บาง</string>
+  <string name="wf_font_medium">ปานกลาง</string>
+  <string name="wf_font_bold">หนา</string>
+  <string name="wf_font_condensed">แคบ</string>
+  <string name="wf_font_serif">มีเชิง</string>
+  <string name="wf_font_italic">มีเชิงเอียง</string>
+  <string name="wf_font_mono">กว้างเท่ากัน</string>
+  <string name="wf_element_hour">ชั่วโมง</string>
+  <string name="wf_element_minute">นาที</string>
+  <string name="wf_element_am_pm">ก่อนเที่ยง / หลังเที่ยง</string>
+  <string name="wf_element_day">วันที่ในเดือน</string>
+  <string name="wf_element_month">เดือน</string>
+  <string name="wf_element_year">ปี</string>
+  <string name="wf_element_text_hint">ใช้ {h} {m} {y} {mo} {d} แสดงเวลาและวันที่ ใช้ {nl} ขึ้นบรรทัดใหม่</string>
+  <string name="wf_element_limit">สูงสุด 12 รายการ</string>
+  <string name="wf_element_delete_confirm">ลบ %1$s ไหม</string>
+  <string name="wf_background_copy_failed">ตั้งพื้นหลังไม่สำเร็จ</string>
+  <string name="wf_element_month_day">เดือน / วัน</string>
+  <string name="wf_element_countdown">นับถอยหลัง</string>
+  <string name="wf_element_alarm">ปลุกครั้งถัดไป</string>
+  <string name="wf_daily">รีเซ็ตทุกวัน</string>
+  <string name="wf_start_time">เริ่ม %1$s</string>
+  <string name="wf_end_time">สิ้นสุด %1$s</string>
+  <string name="wf_start_label">เริ่ม (24 h)</string>
+  <string name="wf_end_label">สิ้นสุด (24 h)</string>
+  <string name="wf_target_help">หลังถึงเป้าหมาย + แสดงเวลาที่ผ่านไปจนถึงเที่ยงคืน ตั้ง 00:00 เพื่อนับถึงเที่ยงคืนถัดไป</string>
+  <string name="wf_daily_help">รีเซ็ตเมื่อเริ่ม ค้างที่ศูนย์เมื่อจบ เวลาเท่ากันนับเต็มวัน หากจบเร็วกว่าจะเป็นวันถัดไป</string>
+  <string name="wf_clock_seconds">แสดงวินาทีเมื่อเปิดจอ</string>
+  <string name="wf_zones">เข็มตามเขตเวลา</string>
+  <string name="wf_add_zone">เพิ่มเขตเวลา</string>
+  <string name="wf_change_zone">เลือกเขตเวลา</string>
+  <string name="wf_zone_enabled">แสดงเข็ม</string>
+  <string name="wf_zone_minute">เพิ่มเข็มนาทีสีเดียวกัน</string>
+  <string name="wf_zone_color">สีเข็ม</string>
+  <string name="wf_hand_off">ปิด</string>
+  <string name="wf_remove_zone">ลบเขตเวลา</string>
+  <string name="wf_remove_zone_confirm">ลบเข็มของ %1$s ไหม</string>
+  <string name="wf_analog_hour_color">สีเข็มชั่วโมง</string>
+  <string name="wf_analog_minute_color">สีเข็มนาที</string>
+  <string name="wf_analog_second_color">สีเข็มวินาที</string>
+  <string name="wf_analog_hour_width">ความหนาเข็มชั่วโมง (px)</string>
+  <string name="wf_analog_minute_width">ความหนาเข็มนาที (px)</string>
+  <string name="wf_analog_second_width">ความหนาเข็มวินาที (px)</string>
+  <string name="wf_analog_hand_cap">รูปทรงเข็ม</string>
+  <string name="wf_analog_show_second">แสดงเข็มวินาที</string>
+  <string name="wf_analog_show_ticks">แสดงขีดชั่วโมง</string>
+  <string name="wf_analog_show_detail_ticks">แสดงขีดนาที</string>
+  <string-array name="wf_analog_color_entries">
+    <item>อัตโนมัติจากภาพ</item>
+    <item>ขาว</item>
+    <item>ชมพู</item>
+    <item>แดง</item>
+    <item>ส้ม</item>
+    <item>เหลือง</item>
+    <item>เขียว</item>
+    <item>ฟ้าอมเขียว</item>
+    <item>น้ำเงิน</item>
+    <item>ม่วง</item>
+    <item>ดำ</item>
+  </string-array>
+  <string name="wf_analog_tick_color">สีขีด</string>
+  <string name="wf_analog_tick_style">รูปแบบขีด</string>
+  <string name="wf_analog_tick_length">ความยาวขีด (px)</string>
+  <string name="wf_analog_tick_width">ความหนาขีด (px)</string>
+  <string name="wf_analog_tick_dot_size">รัศมีจุด (px)</string>
+  <string name="wf_analog_tick_number_size">ขนาดตัวเลข (px)</string>
+  <string name="wf_analog_tick_number_font">แบบอักษรตัวเลข</string>
+  <string name="wf_analog_detail_tick_style">รูปแบบขีดนาที</string>
+  <string name="wf_analog_detail_tick_length">ความยาวขีดนาที (px)</string>
+  <string name="wf_analog_detail_tick_width">ความหนาขีดนาที (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">รัศมีจุดนาที (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>เส้น</item>
+    <item>จุด</item>
+    <item>ตัวเลข</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>เส้น</item>
+    <item>จุด</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>ไม่มีเชิง</item>
+    <item>บาง</item>
+    <item>ปานกลาง</item>
+    <item>หนา</item>
+    <item>แคบ</item>
+    <item>มีเชิง</item>
+    <item>กว้างเท่ากัน</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>กลม</item><item>เหลี่ยม</item><item>แหลม</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>แอฟริกา</item>
+        <item>อเมริกา</item>
+        <item>แอนตาร์กติกา</item>
+        <item>อาร์กติก</item>
+        <item>เอเชีย</item>
+        <item>แอตแลนติก</item>
+        <item>ออสเตรเลีย</item>
+        <item>ยุโรป</item>
+        <item>มหาสมุทรอินเดีย</item>
+        <item>แปซิฟิก</item>
+    </string-array>
+</resources>

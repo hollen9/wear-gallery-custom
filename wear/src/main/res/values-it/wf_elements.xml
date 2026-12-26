@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">Luminosità immagine AOD</string>
+  <string name="wf_animated_aod_freeze">Ferma animazioni in AOD</string>
+  <string name="wf_animated_aod_freeze_summary">Pausa sfondi GIF/APNG in standby per risparmiare energia</string>
+  <string name="wf_elements_editor">Elementi del quadrante</string>
+  <string name="wf_elements_drag_hint">Trascina un elemento per spostarlo</string>
+  <string name="wf_preview_aod">Anteprima AOD</string>
+  <string name="wf_element_time">Orologio digitale (HH:mm)</string>
+  <string name="wf_element_time_seconds">Orologio digitale (HH:mm:ss)</string>
+  <string name="wf_element_date">Data</string>
+  <string name="wf_element_weekday">Giorno della settimana</string>
+  <string name="wf_element_battery">Batteria orologio</string>
+  <string name="wf_element_weather">Meteo e temperatura</string>
+  <string name="wf_element_heart">Frequenza cardiaca</string>
+  <string name="wf_element_steps">Passi</string>
+  <string name="wf_element_complication">Altri dati</string>
+  <string name="wf_element_text">Testo personalizzato</string>
+  <string name="wf_element_add">Aggiungi elemento</string>
+  <string name="wf_element_select">Scegli elemento</string>
+  <string name="wf_element_selected">Selezione %1$s</string>
+  <string name="wf_element_position">Posizione</string>
+  <string name="wf_element_size">Dimensione testo</string>
+  <string name="wf_element_color">Colore testo</string>
+  <string name="wf_element_font">Carattere</string>
+  <string name="wf_element_edit_text">Modifica testo</string>
+  <string name="wf_element_source">Scegli origine dati</string>
+  <string name="wf_element_hide_aod">Nascondi in AOD</string>
+  <string name="wf_element_show_aod">Mostra in AOD</string>
+  <string name="wf_element_delete">Rimuovi elemento</string>
+  <string name="wf_element_x">Orizzontale</string>
+  <string name="wf_element_y">Verticale</string>
+  <string name="wf_element_hex">Colore esadecimale</string>
+  <string name="wf_element_source_unavailable">Scelta origine non disponibile</string>
+  <string name="wf_elements_legacy">Layout originale</string>
+  <string name="wf_elements_legacy_confirm">Rimuovere gli elementi personalizzati e ripristinare il layout originale?</string>
+  <string name="wf_elements_done">Fine</string>
+  <string name="wf_font_sans">Senza grazie</string>
+  <string name="wf_font_light">Sottile</string>
+  <string name="wf_font_medium">Medio</string>
+  <string name="wf_font_bold">Grassetto</string>
+  <string name="wf_font_condensed">Stretto</string>
+  <string name="wf_font_serif">Con grazie</string>
+  <string name="wf_font_italic">Corsivo con grazie</string>
+  <string name="wf_font_mono">Monospazio</string>
+  <string name="wf_element_hour">Ora</string>
+  <string name="wf_element_minute">Minuto</string>
+  <string name="wf_element_am_pm">AM / PM</string>
+  <string name="wf_element_day">Giorno del mese</string>
+  <string name="wf_element_month">Mese</string>
+  <string name="wf_element_year">Anno</string>
+  <string name="wf_element_text_hint">Usa {h} {m} {y} {mo} {d} per ora e data e {nl} per andare a capo.</string>
+  <string name="wf_element_limit">Massimo 12 elementi</string>
+  <string name="wf_element_delete_confirm">Rimuovere %1$s?</string>
+  <string name="wf_background_copy_failed">Impossibile impostare lo sfondo</string>
+  <string name="wf_element_month_day">Mese / giorno</string>
+  <string name="wf_element_countdown">Conto alla rovescia</string>
+  <string name="wf_element_alarm">Prossima sveglia</string>
+  <string name="wf_daily">Azzera ogni giorno</string>
+  <string name="wf_start_time">Inizio %1$s</string>
+  <string name="wf_end_time">Fine %1$s</string>
+  <string name="wf_start_label">Inizio (24 h)</string>
+  <string name="wf_end_label">Fine (24 h)</string>
+  <string name="wf_target_help">Dopo la scadenza + mostra il tempo trascorso fino a mezzanotte. 00:00 indica la prossima mezzanotte.</string>
+  <string name="wf_daily_help">Riparte all’inizio e resta a zero dopo la fine. Orari uguali indicano un giorno intero. Una fine anticipata cade domani.</string>
+  <string name="wf_clock_seconds">Mostra secondi a schermo attivo</string>
+  <string name="wf_zones">Lancette dei fusi orari</string>
+  <string name="wf_add_zone">Aggiungi fuso orario</string>
+  <string name="wf_change_zone">Scegli fuso orario</string>
+  <string name="wf_zone_enabled">Mostra lancette</string>
+  <string name="wf_zone_minute">Aggiungi minuti dello stesso colore</string>
+  <string name="wf_zone_color">Colore lancette</string>
+  <string name="wf_hand_off">Disattivato</string>
+  <string name="wf_remove_zone">Rimuovi fuso orario</string>
+  <string name="wf_remove_zone_confirm">Rimuovere le lancette di %1$s?</string>
+  <string name="wf_analog_hour_color">Colore ore</string>
+  <string name="wf_analog_minute_color">Colore minuti</string>
+  <string name="wf_analog_second_color">Colore secondi</string>
+  <string name="wf_analog_hour_width">Spessore lancetta ore (px)</string>
+  <string name="wf_analog_minute_width">Spessore lancetta minuti (px)</string>
+  <string name="wf_analog_second_width">Spessore lancetta secondi (px)</string>
+  <string name="wf_analog_hand_cap">Forma lancette</string>
+  <string name="wf_analog_show_second">Mostra lancetta secondi</string>
+  <string name="wf_analog_show_ticks">Mostra tacche ore</string>
+  <string name="wf_analog_show_detail_ticks">Mostra tacche minuti</string>
+  <string-array name="wf_analog_color_entries">
+    <item>Auto da immagine</item>
+    <item>Bianco</item>
+    <item>Rosa</item>
+    <item>Rosso</item>
+    <item>Arancione</item>
+    <item>Giallo</item>
+    <item>Verde</item>
+    <item>Ciano</item>
+    <item>Blu</item>
+    <item>Viola</item>
+    <item>Nero</item>
+  </string-array>
+  <string name="wf_analog_tick_color">Colore tacche</string>
+  <string name="wf_analog_tick_style">Stile tacche</string>
+  <string name="wf_analog_tick_length">Lunghezza tacche (px)</string>
+  <string name="wf_analog_tick_width">Spessore tacche (px)</string>
+  <string name="wf_analog_tick_dot_size">Raggio punti (px)</string>
+  <string name="wf_analog_tick_number_size">Dimensione numeri (px)</string>
+  <string name="wf_analog_tick_number_font">Carattere numeri</string>
+  <string name="wf_analog_detail_tick_style">Stile tacche minuti</string>
+  <string name="wf_analog_detail_tick_length">Lunghezza tacche minuti (px)</string>
+  <string name="wf_analog_detail_tick_width">Spessore tacche minuti (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">Raggio punti minuti (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>Linea</item>
+    <item>Punto</item>
+    <item>Numero</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>Linea</item>
+    <item>Punto</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>Senza grazie</item>
+    <item>Sottile</item>
+    <item>Medio</item>
+    <item>Grassetto</item>
+    <item>Stretto</item>
+    <item>Con grazie</item>
+    <item>Monospazio</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>Rotonda</item><item>Quadrata</item><item>Appuntita</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Africa</item>
+        <item>America</item>
+        <item>Antartide</item>
+        <item>Artide</item>
+        <item>Asia</item>
+        <item>Atlantico</item>
+        <item>Australia</item>
+        <item>Europa</item>
+        <item>Oceano Indiano</item>
+        <item>Pacifico</item>
+    </string-array>
+</resources>

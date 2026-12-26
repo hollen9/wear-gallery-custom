@@ -116,7 +116,19 @@ class ZoneHandsAty : AppCompatActivity() {
         setSpan(ForegroundColorSpan(resolveHandColor(color, Color.WHITE)), 0, 1, 0)
     }
 
-    private fun city(id: String) = id.substringAfter('/').replace('_', ' ')
+    private val zoneNames by lazy {
+        if (android.os.Build.VERSION.SDK_INT >= 24) {
+            android.icu.text.TimeZoneNames.getInstance(resources.configuration.locales[0])
+        } else null
+    }
+
+    private fun city(id: String): String {
+        if (id == "UTC") return id
+        if (android.os.Build.VERSION.SDK_INT >= 24) {
+            zoneNames?.getExemplarLocationName(id)?.let { return it }
+        }
+        return id.substringAfter('/').replace('_', ' ')
+    }
 
     private fun chooseZone(index: Int?) {
         val used = hands.map { it.zoneId }.toSet()
@@ -127,7 +139,9 @@ class ZoneHandsAty : AppCompatActivity() {
         val shortcuts = listOf("Asia/Taipei", "Asia/Tokyo", "America/New_York", "Europe/London", "UTC")
             .filter { it in candidates }
         val groups = regions.keys.filter { it != "UTC" }.sorted()
-        val labels = shortcuts.map { city(it) } + groups.map { "$it ›" }
+        val regionNames = resources.getStringArray(R.array.wf_zone_region_ids)
+            .zip(resources.getStringArray(R.array.wf_zone_regions)).toMap()
+        val labels = shortcuts.map { city(it) } + groups.map { "${regionNames[it] ?: it} ›" }
         choose(R.string.wf_change_zone, labels) { choice ->
             if (choice < shortcuts.size) {
                 setZone(index, shortcuts[choice])

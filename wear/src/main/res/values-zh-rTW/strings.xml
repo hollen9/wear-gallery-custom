@@ -1,0 +1,124 @@
+<resources>
+
+    <string name="app_name">腕間圖庫</string>
+    <string name="tip">提示</string>
+    <string name="confirm">確認</string>
+    <string name="retry">再試一次</string>
+    <string name="help">需要協助？</string>
+    <string name="empty">目前沒有內容</string>
+    <string name="dialog_scan_to_visit">請掃描 QR Code 開啟連結。</string>
+
+    <string name="intro_gif_title">GIF</string>
+    <string name="intro_gif_content">支援動畫 :)</string>
+    <string name="intro_lan_title">區域網路傳輸</string>
+    <string name="intro_lan_content">支援 iOS</string>
+    <string name="intro_wf_title">錶面</string>
+    <string name="intro_wf_content">自訂圖片</string>
+    <string name="intro_os_title">開源</string>
+    <string name="intro_os_content">on GitHub:\nwear-gallery</string>
+
+    <string name="drawer_local_gallery">手錶上的圖片</string>
+    <string name="drawer_phone_gallery">手機圖片</string>
+    <string name="drawer_explore">探索</string>
+
+    <string name="fr_whether_show_phone_image_title">手機圖片</string>
+    <string name="fr_whether_show_phone_image_text">要使用即時圖片功能, 需要在配對的 Android 手機上安裝腕間圖庫。\n\n否則你依然可以使用其他功能，例如透過 Wi-Fi 傳輸圖片。\n\n稍後可以在設定中修改選擇。</string>
+    <string name="fr_whether_show_phone_image_enable">啟用</string>
+    <string name="fr_whether_show_phone_image_disable">關閉</string>
+
+    <string name="image_operation_rotate_left">向左旋轉</string>
+    <string name="image_operation_rotate_right">向右旋轉</string>
+    <string name="image_operation_hd">載入原圖</string>
+    <string name="image_operation_delete">刪除本地原圖</string>
+    <string name="image_detail_zoom_in">放大</string>
+    <string name="image_detail_zoom_out">縮小</string>
+
+    <string name="local_title_selection">已選擇%1$d</string>
+    <plurals name="local_delete_images_confirm">
+        <item quantity="other">你真的要刪除這%1$d張圖片嗎？</item>
+    </plurals>
+    <plurals name="local_delete_image_folders_confirm">
+        <item quantity="other">你真的要刪除這%1$d個資料夾中的圖片嗎？</item>
+    </plurals>
+    <string name="local_err_permission_title">錯誤</string>
+    <string name="local_err_permission_content">請允許讀寫儲存空間，以便掃描手錶上的圖片。</string>
+    <string name="mobile_version_conflict">應用版本不一致</string>
+    <string name="mobile_version_conflict_content">手錶：%1$s\n手機：%2$s\n\n請安裝相同或相容版本的腕間圖庫。您可以掃碼獲取釋出渠道。</string>
+    <string name="mobile_load_gallery_err_tip">協助</string>
+    <string name="mobile_load_gallery_err_content">- 此功能僅限 Android 手機使用者；iOS 請使用區域網路傳輸。\n- 必須在手機安裝腕間圖庫並允許自啟。（可以從 GooglePlay 或掃描底部QR Code下載）\n- 請檢查手機手錶的連線。\n- 確保手機手錶應用版本一致。</string>
+
+    <string name="image_detail_load_ing">載入中</string>
+    <string name="image_detail_load_hd_ing">請求高畫質圖</string>
+    <string name="image_detail_loading_next_page">嘗試載入下一頁…</string>
+    <string name="image_detail_retry_next_page">再試一次獲取下一頁</string>
+
+    <string name="preference_display">顯示</string>
+    <string name="preference_always_on">螢幕常亮</string>
+    <string name="preference_always_on_summary">僅在全屏顯示圖片時生效，並保持最大亮度。</string>
+    <string name="preference_show_phone_images">顯示手機圖片</string>
+    <string name="preference_transfer">傳圖至手錶</string>
+    <string name="preference_transfer_lan">區域網路傳輸</string>
+    <string name="preference_transfer_net">網際網路傳輸</string>
+    <string name="preference_transfer_disclaimer">免責宣告</string>
+    <string name="preference_transfer_disclaimer_content"># 區域網路傳輸\n1. 需要您的區域網路裝置間暢通。\n2. 本應用使用明文傳送，您的資料可能會被他人獲取。</string>
+    <string name="preference_about">關於</string>
+
+    <string name="about_licence">開源許可證</string>
+    <string name="about_find_new_version">發現新版本</string>
+    <string name="about_no_new_version">已是最新版</string>
+    <string name="about_recheck_new_version">檢查失敗</string>
+    <string name="about_thank">特別感謝</string>
+    <string name="about_thank_content">裝置：@TicWatch\n產品：@果凍\n圖示：@五音律呂 @一佳一 @Lance.Moe @鹼式碳酸銅\n翻譯：@海棠花未眠 @鹼式碳酸銅</string>
+
+    <string name="server_title">連線到 Wi-Fi</string>
+    <string name="server_trying">正在嘗試連線…</string>
+    <string name="server_timeout">等待超時\n請嘗試手動連線。</string>
+    <string name="server_start_wifi_setting_failed">請手動進入設定頁面連線</string>
+    <string name="server_add_wifi">Wi-Fi 設定</string>
+    <string name="server_ip">瀏覽器存取下面地址：\n%1$s</string>
+    <string name="server_state_running">執行中</string>
+    <string name="server_state_stop">已停止</string>
+    <string name="server_state_fail">啟動失敗</string>
+    <string name="server_help">需要協助</string>
+    <string name="server_failed">伺服器啟動失敗\n%1$s</string>
+    <string name="server_help_msg">- 確保手錶與手機、電腦處於同一區域網路(Wi-Fi)內。\n- 傳輸期間請勿關閉手錶視窗。\n- 確保沒有被裝置的防火牆攔截。</string>
+
+    <string name="pick_image_title">選擇圖片</string>
+    <string name="pick_image_all">全部</string>
+    <string name="pick_image_folder">相簿</string>
+
+    <string name="wf_preference_title">錶面設定</string>
+    <string name="wf_preference_image">背景圖片</string>
+    <string name="wf_preference_type">時間樣式</string>
+    <string name="wf_preference_position">位置與大小</string>
+    <string name="wf_preference_format">顯示格式</string>
+    <string name="wf_preference_format_reset">重置</string>
+    <string name="wf_preference_format_reset_done">已重置</string>
+    <string-array name="wf_preference_type_entries">
+        <item>模擬指標</item>
+        <item>數字</item>
+    </string-array>
+    <string name="wf_preference_color">文字顏色</string>
+    <string name="wf_preference_color_hint">000000</string>
+    <string name="wf_preference_color_error">無效的顏色</string>
+    <string name="wf_preference_intent_err">請到手錶應用程式商店搜尋&#060;COT錶面&#062;</string>
+    <string name="wf_text_hour">時</string>
+    <string name="wf_text_min">分</string>
+    <string name="wf_text_year">年</string>
+    <string name="wf_text_month">月</string>
+    <string name="wf_text_day">日</string>
+    <string name="wf_not_support_gif">暫不支援gif動圖</string>
+    <string name="wf_dim_dialog">由於裝置與圖片的不同，微光模式下可能會有頻閃。請嘗試使用不是很&quot;灰&quot;的圖片。</string>
+
+    <string name="upgrade_message">資料升級中\n請勿強行終止程序</string>
+
+    <string name="notify_channel_permission_name">無權操作</string>
+    <string name="notify_channel_permission_description">當沒有權限完成請求時的提示。</string>
+    <string name="notify_channel_important_processing">重要的處理</string>
+    <string name="notify_channel_important_processing_description">顯示正在執行的高優先順序工作。</string>
+
+    <string name="notify_permission_title">需要權限</string>
+    <string name="notify_permission_text">請點選並允許必要的權限。</string>
+    <string name="notify_upgrade_title">升級中</string>
+    <string name="notify_upgrade_text">腕間圖庫正在升級並遷移資料，請勿強行停止。</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">电量与动态效果</string>
+  <string-array name="wf_power_mode_entries">
+    <item>省电模式 · 秒针跳动</item>
+    <item>平衡模式 · 秒针平滑移动</item>
+    <item>高性能模式 · 秒针更流畅</item>
+  </string-array>
+</resources>

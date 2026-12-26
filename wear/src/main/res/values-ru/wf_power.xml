@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">Питание и движение</string>
+  <string-array name="wf_power_mode_entries">
+    <item>Экономия · шаг в секунду</item>
+    <item>Баланс · плавный ход</item>
+    <item>Высокая производительность · более плавный ход</item>
+  </string-array>
+</resources>

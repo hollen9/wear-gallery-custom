@@ -17,6 +17,7 @@
 
 package cc.chenhe.weargallery.ui.explore
 
+import cc.chenhe.weargallery.common.AppLanguage
 import android.content.Intent
 import android.os.Bundle
 import androidx.navigation.fragment.findNavController
@@ -30,6 +31,13 @@ class ExploreFr : PreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preference_main, rootKey)
+        findPreference<Preference>("app_language")?.apply {
+            summary = AppLanguage.summary(requireContext())
+            setOnPreferenceClickListener {
+                AppLanguage.show(requireContext())
+                true
+            }
+        }
     }
 
     override fun onPreferenceTreeClick(preference: Preference?): Boolean {

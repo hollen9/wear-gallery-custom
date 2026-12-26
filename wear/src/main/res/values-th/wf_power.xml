@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_power_mode">พลังงานและการเคลื่อนไหว</string>
+  <string-array name="wf_power_mode_entries">
+    <item>ประหยัดพลังงาน · เดินทีละวินาที</item>
+    <item>สมดุล · เข็มวินาทีเดินเรียบ</item>
+    <item>ประสิทธิภาพสูง · เข็มเดินลื่นขึ้น</item>
+  </string-array>
+</resources>

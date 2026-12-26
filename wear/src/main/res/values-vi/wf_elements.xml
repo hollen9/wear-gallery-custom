@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">Độ sáng ảnh AOD</string>
+  <string name="wf_animated_aod_freeze">Dừng ảnh động trong AOD</string>
+  <string name="wf_animated_aod_freeze_summary">Tạm dừng nền GIF/APNG khi chờ để tiết kiệm pin</string>
+  <string name="wf_elements_editor">Thành phần mặt đồng hồ</string>
+  <string name="wf_elements_drag_hint">Kéo để di chuyển</string>
+  <string name="wf_preview_aod">Xem trước AOD</string>
+  <string name="wf_element_time">Đồng hồ số (HH:mm)</string>
+  <string name="wf_element_time_seconds">Đồng hồ số (HH:mm:ss)</string>
+  <string name="wf_element_date">Ngày tháng</string>
+  <string name="wf_element_weekday">Thứ</string>
+  <string name="wf_element_battery">Pin đồng hồ</string>
+  <string name="wf_element_weather">Thời tiết / nhiệt độ</string>
+  <string name="wf_element_heart">Nhịp tim</string>
+  <string name="wf_element_steps">Số bước</string>
+  <string name="wf_element_complication">Thông tin khác</string>
+  <string name="wf_element_text">Văn bản tùy chỉnh</string>
+  <string name="wf_element_add">Thêm thành phần</string>
+  <string name="wf_element_select">Chọn thành phần</string>
+  <string name="wf_element_selected">Đã chọn %1$s</string>
+  <string name="wf_element_position">Vị trí</string>
+  <string name="wf_element_size">Cỡ chữ</string>
+  <string name="wf_element_color">Màu chữ</string>
+  <string name="wf_element_font">Phông chữ</string>
+  <string name="wf_element_edit_text">Sửa văn bản</string>
+  <string name="wf_element_source">Chọn nguồn dữ liệu</string>
+  <string name="wf_element_hide_aod">Ẩn trong AOD</string>
+  <string name="wf_element_show_aod">Hiện trong AOD</string>
+  <string name="wf_element_delete">Xóa thành phần</string>
+  <string name="wf_element_x">Ngang</string>
+  <string name="wf_element_y">Dọc</string>
+  <string name="wf_element_hex">Mã màu hex</string>
+  <string name="wf_element_source_unavailable">Không thể chọn nguồn dữ liệu</string>
+  <string name="wf_elements_legacy">Dùng bố cục gốc</string>
+  <string name="wf_elements_legacy_confirm">Xóa các thành phần tùy chỉnh và dùng lại bố cục gốc?</string>
+  <string name="wf_elements_done">Xong</string>
+  <string name="wf_font_sans">Không chân</string>
+  <string name="wf_font_light">Mảnh</string>
+  <string name="wf_font_medium">Vừa</string>
+  <string name="wf_font_bold">Đậm</string>
+  <string name="wf_font_condensed">Hẹp</string>
+  <string name="wf_font_serif">Có chân</string>
+  <string name="wf_font_italic">Có chân nghiêng</string>
+  <string name="wf_font_mono">Đơn cách</string>
+  <string name="wf_element_hour">Giờ</string>
+  <string name="wf_element_minute">Phút</string>
+  <string name="wf_element_am_pm">SA / CH</string>
+  <string name="wf_element_day">Ngày trong tháng</string>
+  <string name="wf_element_month">Tháng</string>
+  <string name="wf_element_year">Năm</string>
+  <string name="wf_element_text_hint">Dùng {h} {m} {y} {mo} {d} cho giờ và ngày, {nl} để xuống dòng.</string>
+  <string name="wf_element_limit">Tối đa 12 thành phần</string>
+  <string name="wf_element_delete_confirm">Xóa %1$s?</string>
+  <string name="wf_background_copy_failed">Không đặt được hình nền</string>
+  <string name="wf_element_month_day">Tháng / ngày</string>
+  <string name="wf_element_countdown">Đếm ngược</string>
+  <string name="wf_element_alarm">Báo thức tiếp theo</string>
+  <string name="wf_daily">Đặt lại hằng ngày</string>
+  <string name="wf_start_time">Bắt đầu %1$s</string>
+  <string name="wf_end_time">Kết thúc %1$s</string>
+  <string name="wf_start_label">Bắt đầu (24 h)</string>
+  <string name="wf_end_label">Kết thúc (24 h)</string>
+  <string name="wf_target_help">Sau mốc đích, + chỉ thời gian đã qua đến nửa đêm. 00:00 đếm đến nửa đêm tiếp theo.</string>
+  <string name="wf_daily_help">Đặt lại khi bắt đầu, giữ 0 khi hết giờ. Hai mốc trùng nhau tính trọn ngày. Giờ kết thúc sớm hơn thuộc ngày mai.</string>
+  <string name="wf_clock_seconds">Hiện giây khi màn hình bật</string>
+  <string name="wf_zones">Kim múi giờ</string>
+  <string name="wf_add_zone">Thêm múi giờ</string>
+  <string name="wf_change_zone">Chọn múi giờ</string>
+  <string name="wf_zone_enabled">Hiện kim</string>
+  <string name="wf_zone_minute">Thêm kim phút cùng màu</string>
+  <string name="wf_zone_color">Màu kim</string>
+  <string name="wf_hand_off">Tắt</string>
+  <string name="wf_remove_zone">Xóa múi giờ</string>
+  <string name="wf_remove_zone_confirm">Xóa kim của %1$s?</string>
+  <string name="wf_analog_hour_color">Màu kim giờ</string>
+  <string name="wf_analog_minute_color">Màu kim phút</string>
+  <string name="wf_analog_second_color">Màu kim giây</string>
+  <string name="wf_analog_hour_width">Độ rộng kim giờ (px)</string>
+  <string name="wf_analog_minute_width">Độ rộng kim phút (px)</string>
+  <string name="wf_analog_second_width">Độ rộng kim giây (px)</string>
+  <string name="wf_analog_hand_cap">Hình dạng kim</string>
+  <string name="wf_analog_show_second">Hiện kim giây</string>
+  <string name="wf_analog_show_ticks">Hiện vạch giờ</string>
+  <string name="wf_analog_show_detail_ticks">Hiện vạch phút</string>
+  <string-array name="wf_analog_color_entries">
+    <item>Tự động theo ảnh</item>
+    <item>Trắng</item>
+    <item>Hồng</item>
+    <item>Đỏ</item>
+    <item>Cam</item>
+    <item>Vàng</item>
+    <item>Xanh lá</item>
+    <item>Xanh lơ</item>
+    <item>Xanh dương</item>
+    <item>Tím</item>
+    <item>Đen</item>
+  </string-array>
+  <string name="wf_analog_tick_color">Màu vạch</string>
+  <string name="wf_analog_tick_style">Kiểu vạch</string>
+  <string name="wf_analog_tick_length">Độ dài vạch (px)</string>
+  <string name="wf_analog_tick_width">Độ rộng vạch (px)</string>
+  <string name="wf_analog_tick_dot_size">Bán kính chấm (px)</string>
+  <string name="wf_analog_tick_number_size">Cỡ số (px)</string>
+  <string name="wf_analog_tick_number_font">Phông số</string>
+  <string name="wf_analog_detail_tick_style">Kiểu vạch phút</string>
+  <string name="wf_analog_detail_tick_length">Độ dài vạch phút (px)</string>
+  <string name="wf_analog_detail_tick_width">Độ rộng vạch phút (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">Bán kính chấm phút (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>Đường</item>
+    <item>Chấm</item>
+    <item>Số</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>Đường</item>
+    <item>Chấm</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>Không chân</item>
+    <item>Mảnh</item>
+    <item>Vừa</item>
+    <item>Đậm</item>
+    <item>Hẹp</item>
+    <item>Có chân</item>
+    <item>Đơn cách</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>Tròn</item><item>Vuông</item><item>Nhọn</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Châu Phi</item>
+        <item>Châu Mỹ</item>
+        <item>Nam Cực</item>
+        <item>Bắc Cực</item>
+        <item>Châu Á</item>
+        <item>Đại Tây Dương</item>
+        <item>Úc</item>
+        <item>Châu Âu</item>
+        <item>Ấn Độ Dương</item>
+        <item>Thái Bình Dương</item>
+    </string-array>
+</resources>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wf_app_name_custom">腕间图库 Custom</string>
+    <string name="wf_aod_brightness">AOD 背景亮度</string>
+    <string name="wf_animated_aod_freeze">AOD 冻结动画省电</string>
+    <string name="wf_animated_aod_freeze_summary">GIF／APNG 背景在 AOD 暂停播放以省电</string>
+    <string name="wf_elements_editor">表盘组件</string>
+    <string name="wf_elements_drag_hint">拖曳组件即可移动</string>
+    <string name="wf_preview_aod">预览 AOD</string>
+    <string name="wf_element_time">数字时钟（时：分）</string>
+    <string name="wf_element_time_seconds">数字时钟（时：分：秒）</string>
+    <string name="wf_element_date">日期</string>
+    <string name="wf_element_weekday">星期</string>
+    <string name="wf_element_battery">手表电量</string>
+    <string name="wf_element_weather">天气／气温</string>
+    <string name="wf_element_heart">心率</string>
+    <string name="wf_element_steps">步数</string>
+    <string name="wf_element_complication">其他信息</string>
+    <string name="wf_element_text">自订文本</string>
+    <string name="wf_element_add">添加组件</string>
+    <string name="wf_element_select">选择组件</string>
+    <string name="wf_element_selected">已选择：%1$s</string>
+    <string name="wf_element_position">位置</string>
+    <string name="wf_element_size">文本大小</string>
+    <string name="wf_element_color">文本颜色</string>
+    <string name="wf_element_font">字体</string>
+    <string name="wf_element_edit_text">编辑文本</string>
+    <string name="wf_element_source">选择数据源</string>
+    <string name="wf_element_hide_aod">在 AOD 隐藏</string>
+    <string name="wf_element_show_aod">在 AOD 显示</string>
+    <string name="wf_element_delete">移除组件</string>
+    <string name="wf_element_x">水平位置</string>
+    <string name="wf_element_y">垂直位置</string>
+    <string name="wf_element_hex">色码</string>
+    <string name="wf_element_source_unavailable">无法打开数据源选择器</string>
+    <string name="wf_elements_legacy">使用原始版面</string>
+    <string name="wf_elements_legacy_confirm">移除自订组件并回到原始版面？</string>
+    <string name="wf_elements_done">完成</string>
+    <string name="wf_font_sans">黑体</string>
+    <string name="wf_font_light">细体</string>
+    <string name="wf_font_medium">中粗体</string>
+    <string name="wf_font_bold">粗体</string>
+    <string name="wf_font_condensed">窄体</string>
+    <string name="wf_font_serif">衬线体</string>
+    <string name="wf_font_italic">斜体</string>
+    <string name="wf_font_mono">等宽体</string>
+    <string name="wf_preference_dim">AOD 显示背景图片</string>
+    <string name="wf_element_hour">小时</string>
+    <string name="wf_element_minute">分钟</string>
+    <string name="wf_element_am_pm">上午／下午</string>
+    <string name="wf_element_day">日</string>
+    <string name="wf_element_month">月份</string>
+    <string name="wf_element_year">年份</string>
+    <string name="wf_element_text_hint">可使用 {h}、{m}、{y}、{mo}、{d} 与 {nl} 插入时间、年月日与换行。</string>
+    <string name="wf_element_limit">最多 12 个组件</string>
+    <string name="wf_element_delete_confirm">移除这个%1$s组件？</string>
+    <string name="wf_background_copy_failed">背景图片设置失败</string>
+
+    <string name="wf_element_month_day">月／日</string>
+    <string name="wf_element_countdown">倒数</string>
+    <string name="wf_element_alarm">下一个闹钟</string>
+    <string name="wf_daily">每日重设</string>
+    <string name="wf_start_time">起点  %1$s</string>
+    <string name="wf_end_time">终点  %1$s</string>
+    <string name="wf_start_label">起点（24 小时制）</string>
+    <string name="wf_end_label">终点（24 小时制）</string>
+    <string name="wf_target_help">到点后用 + 显示已过时间，午夜归零重算。终点设为 00:00 时会倒数到下一个午夜。</string>
+    <string name="wf_daily_help">每天到起点重新倒数，到终点停在零。起讫相同代表一整天，终点较早则跨夜。</string>
+    <string name="wf_clock_seconds">亮屏时显示秒数</string>
+    <string name="wf_zones">多时区指针</string>
+    <string name="wf_add_zone">添加时区</string>
+    <string name="wf_change_zone">选择时区</string>
+    <string name="wf_zone_enabled">显示指针</string>
+    <string name="wf_zone_minute">加上同色分针</string>
+    <string name="wf_zone_color">指针颜色</string>
+    <string name="wf_hand_off">已关闭</string>
+    <string name="wf_remove_zone">移除时区</string>
+    <string name="wf_remove_zone_confirm">移除 %1$s 的指针？</string>
+    <string name="wf_analog_hour_color">时针颜色</string>
+    <string name="wf_analog_minute_color">分针颜色</string>
+    <string name="wf_analog_second_color">秒针颜色</string>
+    <string name="wf_analog_hour_width">时针粗细（px）</string>
+    <string name="wf_analog_minute_width">分针粗细（px）</string>
+    <string name="wf_analog_second_width">秒针粗细（px）</string>
+    <string name="wf_analog_hand_cap">指针形状</string>
+    <string name="wf_analog_show_second">显示秒针</string>
+    <string name="wf_analog_show_ticks">显示基础刻度</string>
+    <string name="wf_analog_show_detail_ticks">显示详细刻度</string>
+    <string-array name="wf_analog_color_entries"><item>自动（依背景图）</item><item>白</item><item>粉红</item><item>红</item><item>橘</item><item>黄</item><item>绿</item><item>青</item><item>蓝</item><item>紫</item><item>黑</item></string-array>
+    <string-array name="wf_analog_cap_entries"><item>圆端点</item><item>方块</item><item>尖形指针</item></string-array>
+    <string name="wf_analog_tick_color">刻度颜色</string>
+    <string name="wf_analog_tick_style">刻度样式</string>
+    <string name="wf_analog_tick_length">刻度长度（px）</string>
+    <string name="wf_analog_tick_width">刻度粗细（px）</string>
+    <string name="wf_analog_tick_dot_size">刻度圆点半径（px）</string>
+    <string name="wf_analog_tick_number_size">刻度数字大小（px）</string>
+    <string name="wf_analog_tick_number_font">刻度数字字体</string>
+    <string name="wf_analog_detail_tick_style">详细刻度样式</string>
+    <string name="wf_analog_detail_tick_length">详细刻度长度（px）</string>
+    <string name="wf_analog_detail_tick_width">详细刻度粗细（px）</string>
+    <string name="wf_analog_detail_tick_dot_size">详细刻度圆点半径（px）</string>
+    <string-array name="wf_analog_tick_style_entries"><item>线条</item><item>圆点</item><item>数字</item></string-array>
+    <string-array name="wf_analog_detail_tick_style_entries"><item>线条</item><item>圆点</item></string-array>
+    <string-array name="wf_analog_tick_font_entries"><item>黑体</item><item>细体</item><item>中粗体</item><item>粗体</item><item>窄体</item><item>衬线体</item><item>等宽体</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>非洲</item>
+        <item>美洲</item>
+        <item>南极洲</item>
+        <item>北极</item>
+        <item>亚洲</item>
+        <item>大西洋</item>
+        <item>澳大利亚</item>
+        <item>欧洲</item>
+        <item>印度洋</item>
+        <item>太平洋</item>
+    </string-array>
+</resources>

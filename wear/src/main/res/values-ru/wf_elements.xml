@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="wf_app_name_custom">Wear Gallery Custom</string>
+  <string name="wf_aod_brightness">Яркость фона AOD</string>
+  <string name="wf_animated_aod_freeze">Останавливать анимацию в AOD</string>
+  <string name="wf_animated_aod_freeze_summary">При ожидании фон GIF/APNG замирает для экономии заряда</string>
+  <string name="wf_elements_editor">Элементы циферблата</string>
+  <string name="wf_elements_drag_hint">Перетащите элемент для перемещения</string>
+  <string name="wf_preview_aod">Просмотр AOD</string>
+  <string name="wf_element_time">Цифровые часы (HH:mm)</string>
+  <string name="wf_element_time_seconds">Цифровые часы (HH:mm:ss)</string>
+  <string name="wf_element_date">Дата</string>
+  <string name="wf_element_weekday">День недели</string>
+  <string name="wf_element_battery">Заряд часов</string>
+  <string name="wf_element_weather">Погода и температура</string>
+  <string name="wf_element_heart">Пульс</string>
+  <string name="wf_element_steps">Шаги</string>
+  <string name="wf_element_complication">Другие данные</string>
+  <string name="wf_element_text">Свой текст</string>
+  <string name="wf_element_add">Добавить элемент</string>
+  <string name="wf_element_select">Выбрать элемент</string>
+  <string name="wf_element_selected">Выбрано %1$s</string>
+  <string name="wf_element_position">Положение</string>
+  <string name="wf_element_size">Размер текста</string>
+  <string name="wf_element_color">Цвет текста</string>
+  <string name="wf_element_font">Шрифт</string>
+  <string name="wf_element_edit_text">Изменить текст</string>
+  <string name="wf_element_source">Выбрать источник данных</string>
+  <string name="wf_element_hide_aod">Скрыть в AOD</string>
+  <string name="wf_element_show_aod">Показать в AOD</string>
+  <string name="wf_element_delete">Удалить элемент</string>
+  <string name="wf_element_x">По горизонтали</string>
+  <string name="wf_element_y">По вертикали</string>
+  <string name="wf_element_hex">Цвет HEX</string>
+  <string name="wf_element_source_unavailable">Выбор источника недоступен</string>
+  <string name="wf_elements_legacy">Исходная раскладка</string>
+  <string name="wf_elements_legacy_confirm">Удалить свои элементы и восстановить исходную раскладку?</string>
+  <string name="wf_elements_done">Готово</string>
+  <string name="wf_font_sans">Без засечек</string>
+  <string name="wf_font_light">Тонкий</string>
+  <string name="wf_font_medium">Средний</string>
+  <string name="wf_font_bold">Жирный</string>
+  <string name="wf_font_condensed">Узкий</string>
+  <string name="wf_font_serif">С засечками</string>
+  <string name="wf_font_italic">Курсив с засечками</string>
+  <string name="wf_font_mono">Моноширинный</string>
+  <string name="wf_element_hour">Час</string>
+  <string name="wf_element_minute">Минута</string>
+  <string name="wf_element_am_pm">До / после полудня</string>
+  <string name="wf_element_day">День месяца</string>
+  <string name="wf_element_month">Месяц</string>
+  <string name="wf_element_year">Год</string>
+  <string name="wf_element_text_hint">Для даты и времени используйте {h} {m} {y} {mo} {d}, для переноса строки {nl}.</string>
+  <string name="wf_element_limit">Не более 12 элементов</string>
+  <string name="wf_element_delete_confirm">Удалить элемент %1$s?</string>
+  <string name="wf_background_copy_failed">Не удалось установить фон</string>
+  <string name="wf_element_month_day">Месяц / день</string>
+  <string name="wf_element_countdown">Обратный отсчёт</string>
+  <string name="wf_element_alarm">Ближайший будильник</string>
+  <string name="wf_daily">Сбрасывать ежедневно</string>
+  <string name="wf_start_time">Начало %1$s</string>
+  <string name="wf_end_time">Конец %1$s</string>
+  <string name="wf_start_label">Начало (24 h)</string>
+  <string name="wf_end_label">Конец (24 h)</string>
+  <string name="wf_target_help">После цели + показывает прошедшее время до полуночи. 00:00 означает следующую полночь.</string>
+  <string name="wf_daily_help">Сброс в начале, после конца остаётся ноль. Одинаковое время означает сутки. Более ранний конец наступит завтра.</string>
+  <string name="wf_clock_seconds">Показывать секунды в активном режиме</string>
+  <string name="wf_zones">Стрелки часовых поясов</string>
+  <string name="wf_add_zone">Добавить часовой пояс</string>
+  <string name="wf_change_zone">Выбрать часовой пояс</string>
+  <string name="wf_zone_enabled">Показать стрелки</string>
+  <string name="wf_zone_minute">Добавить минутную того же цвета</string>
+  <string name="wf_zone_color">Цвет стрелок</string>
+  <string name="wf_hand_off">Выкл.</string>
+  <string name="wf_remove_zone">Удалить часовой пояс</string>
+  <string name="wf_remove_zone_confirm">Удалить стрелки %1$s?</string>
+  <string name="wf_analog_hour_color">Цвет часовой стрелки</string>
+  <string name="wf_analog_minute_color">Цвет минутной стрелки</string>
+  <string name="wf_analog_second_color">Цвет секундной стрелки</string>
+  <string name="wf_analog_hour_width">Ширина часовой (px)</string>
+  <string name="wf_analog_minute_width">Ширина минутной (px)</string>
+  <string name="wf_analog_second_width">Ширина секундной (px)</string>
+  <string name="wf_analog_hand_cap">Форма стрелок</string>
+  <string name="wf_analog_show_second">Показать секундную</string>
+  <string name="wf_analog_show_ticks">Часовые деления</string>
+  <string name="wf_analog_show_detail_ticks">Минутные деления</string>
+  <string-array name="wf_analog_color_entries">
+    <item>Авто (по фото)</item>
+    <item>Белый</item>
+    <item>Розовый</item>
+    <item>Красный</item>
+    <item>Оранжевый</item>
+    <item>Жёлтый</item>
+    <item>Зелёный</item>
+    <item>Голубой</item>
+    <item>Синий</item>
+    <item>Фиолетовый</item>
+    <item>Чёрный</item>
+  </string-array>
+  <string name="wf_analog_tick_color">Цвет делений</string>
+  <string name="wf_analog_tick_style">Стиль делений</string>
+  <string name="wf_analog_tick_length">Длина делений (px)</string>
+  <string name="wf_analog_tick_width">Ширина делений (px)</string>
+  <string name="wf_analog_tick_dot_size">Радиус точек (px)</string>
+  <string name="wf_analog_tick_number_size">Размер цифр (px)</string>
+  <string name="wf_analog_tick_number_font">Шрифт цифр</string>
+  <string name="wf_analog_detail_tick_style">Стиль минутных делений</string>
+  <string name="wf_analog_detail_tick_length">Длина минутных делений (px)</string>
+  <string name="wf_analog_detail_tick_width">Ширина минутных делений (px)</string>
+  <string name="wf_analog_detail_tick_dot_size">Радиус минутных точек (px)</string>
+  <string-array name="wf_analog_tick_style_entries">
+    <item>Линия</item>
+    <item>Точка</item>
+    <item>Число</item>
+  </string-array>
+  <string-array name="wf_analog_detail_tick_style_entries">
+    <item>Линия</item>
+    <item>Точка</item>
+  </string-array>
+  <string-array name="wf_analog_tick_font_entries">
+    <item>Без засечек</item>
+    <item>Тонкий</item>
+    <item>Средний</item>
+    <item>Жирный</item>
+    <item>Узкий</item>
+    <item>С засечками</item>
+    <item>Моноширинный</item>
+  </string-array>
+    <string-array name="wf_analog_cap_entries"><item>Круглая</item><item>Квадратная</item><item>Острая</item></string-array>
+    <string-array name="wf_zone_regions">
+        <item>Африка</item>
+        <item>Америка</item>
+        <item>Антарктида</item>
+        <item>Арктика</item>
+        <item>Азия</item>
+        <item>Атлантика</item>
+        <item>Австралия</item>
+        <item>Европа</item>
+        <item>Индийский океан</item>
+        <item>Тихий океан</item>
+    </string-array>
+</resources>

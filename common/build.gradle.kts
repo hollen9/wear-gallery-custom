@@ -13,7 +13,7 @@ copyOuts {
 
 android {
     namespace = "cc.chenhe.weargallery.common"
-    compileSdk = 31
+    compileSdk = 33
 
     resourcePrefix = "lib_"
 
@@ -47,7 +47,7 @@ dependencies {
     api(fileTree(baseDir = "libs") { include("*.jar") })
     implementation("androidx.recyclerview:recyclerview:1.2.1")
     implementation("androidx.core:core-ktx:1.9.0")
-    implementation("androidx.appcompat:appcompat:1.5.1")
+    implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
     val lifecycle = "2.5.1"
