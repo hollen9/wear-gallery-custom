@@ -80,6 +80,13 @@ class WatchFaceService : BaseWatchFaceService() {
         private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == FaceElements.KEY) updateComplications()
+            if (key == "analog_show_second" && painter is AnalogPainter) {
+                updateInteractiveRate(analog = true)
+                invalidate()
+            }
+            if (key == FaceElements.KEY && painter != null) {
+                updateInteractiveRate(analog = painter is AnalogPainter)
+            }
             if (key == FaceElements.KEY || key == "watchface_aod_brightness") invalidate()
         }
 
@@ -113,6 +120,16 @@ class WatchFaceService : BaseWatchFaceService() {
         private var width = 0
         private var height = 0
 
+        private fun updateInteractiveRate(analog: Boolean) {
+            // Keep smooth seconds when enabled. Countdown and provider data
+            // retain one-second polling. The remaining element kinds and
+            // legacy time tags change at minute boundaries or less often.
+            // Animated backgrounds independently request redraws.
+            val smoothSeconds = analog && preferences.getBoolean("analog_show_second", true)
+            val kinds = FaceElements.read(context).orEmpty().map { it.kind }
+            setInteractiveUpdateRateMS(InteractiveRate.interval(smoothSeconds, kinds))
+        }
+
         private val cap = object : Painter.Capacity {
             override fun isInAmbientMode(): Boolean = isInAmbientMode
 
@@ -134,7 +151,7 @@ class WatchFaceService : BaseWatchFaceService() {
                         }
                         painter?.onDestroy()
                         painter = createPainter { AnalogPainter(this@WatchFaceService, cap) }
-                        setInteractiveUpdateRateMS(50)
+                        updateInteractiveRate(analog = true)
                     }
                     StyleMode.Digital -> {
                         if (painter != null && painter is DigitalPainter) {
@@ -142,7 +159,7 @@ class WatchFaceService : BaseWatchFaceService() {
                         }
                         painter?.onDestroy()
                         painter = createPainter { DigitalPainter(this@WatchFaceService, cap) }
-                        setInteractiveUpdateRateMS(1000)
+                        updateInteractiveRate(analog = false)
                     }
                 }
                 updateComplications()
