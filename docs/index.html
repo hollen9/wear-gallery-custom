@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Wear Gallery Custom</title>
+<link rel="stylesheet" href="site/style.css">
+<script src="site/translations.js" defer></script>
+<script src="site/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">Wear Gallery Custom</a>
+  <div class="controls">
+    <label><span id="language-label">Language</span> <select id="language"></select></label>
+    <label><span id="theme-label">Theme</span>
+      <select id="theme">
+        <option value="system" id="system">System</option>
+        <option value="light" id="light">Light</option>
+        <option value="dark" id="dark">Dark</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Wear OS</div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <nav><a class="primary" href="INSTALL.md" id="guide"></a>
+      <a href="https://github.com/hollen9/wear-gallery-custom" id="source"></a></nav>
+  </section>
+  <section>
+    <h2 id="features"></h2>
+    <div class="cards">
+      <article><h3 id="gallery-title"></h3><p id="gallery"></p></article>
+      <article><h3 id="face-title"></h3><p id="face"></p></article>
+      <article><h3 id="settings-title"></h3><p id="settings"></p></article>
+    </div>
+  </section>
+  <section>
+    <h2 id="screens"></h2>
+    <div class="screens">
+      <figure><img src="images/watch-settings.png" alt="" loading="lazy"><figcaption id="caption-settings"></figcaption></figure>
+      <figure><img src="images/watch-language.png" alt="" loading="lazy"><figcaption id="caption-language"></figcaption></figure>
+      <figure><img src="images/watch-face-settings.png" alt="" loading="lazy"><figcaption id="caption-face"></figcaption></figure>
+      <figure><img src="images/watch-add-element.png" alt="" loading="lazy"><figcaption id="caption-add"></figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2 id="status-title"></h2>
+    <p id="status"></p>
+    <p id="credits"></p>
+    <div class="links">
+      <a href="https://weargallery.app/" id="original"></a>
+      <a href="https://blog.hollen9.com/" id="blog"></a>
+      <a href="https://github.com/hollen9/wear-gallery-custom/issues" id="issues"></a>
+    </div>
+  </section>
+</main>
+<footer><a href="https://github.com/hollen9/wear-gallery-custom/blob/master/LICENSE">License</a></footer>
+</body>
+</html>

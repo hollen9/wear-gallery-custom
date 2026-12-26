@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #fff;
+  --text: #172238;
+  --muted: #47576d;
+  --border: #d7deea;
+  --accent: #2455a6;
+  --button: #2455a6;
+  --button-text: #fff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111723;
+  --panel: #1b2534;
+  --text: #edf2fa;
+  --muted: #b4c1d3;
+  --border: #344258;
+  --accent: #9abfff;
+  --button: #a8c7ff;
+  --button-text: #142541;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .2em; }
+header, main, footer { max-width: 1080px; margin: auto; padding: 20px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.brand { font-weight: 750; color: var(--text); text-decoration: none; font-size: 1.15rem; }
+.controls, nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.controls label { font-size: .9rem; color: var(--muted); }
+select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 7px; }
+.hero { padding: 48px 0 28px; }
+.eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin: 10px 0; }
+h2 { font-size: 1.7rem; margin: 0 0 16px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+p { color: var(--muted); margin: 0 0 16px; }
+.hero p { max-width: 760px; font-size: 1.2rem; }
+nav { margin-top: 24px; }
+.primary { background: var(--button); color: var(--button-text); padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 650; }
+section:not(.hero) { margin: 32px 0; }
+.cards, .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+article, figure { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 0; }
+article p { margin: 0; }
+figure { text-align: center; }
+figure img { width: 100%; max-width: 220px; border-radius: 50%; display: block; margin: 0 auto 12px; }
+figcaption { color: var(--muted); }
+footer { border-top: 1px solid var(--border); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
