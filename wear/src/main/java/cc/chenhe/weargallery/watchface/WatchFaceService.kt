@@ -87,6 +87,10 @@ class WatchFaceService : BaseWatchFaceService() {
             if (key == FaceElements.KEY && painter != null) {
                 updateInteractiveRate(analog = painter is AnalogPainter)
             }
+            if (key == InteractiveRate.KEY && painter != null) {
+                updateInteractiveRate(analog = painter is AnalogPainter)
+                invalidate()
+            }
             if (key == FaceElements.KEY || key == "watchface_aod_brightness") invalidate()
         }
 
@@ -127,7 +131,8 @@ class WatchFaceService : BaseWatchFaceService() {
             // Animated backgrounds independently request redraws.
             val smoothSeconds = analog && preferences.getBoolean("analog_show_second", true)
             val kinds = FaceElements.read(context).orEmpty().map { it.kind }
-            setInteractiveUpdateRateMS(InteractiveRate.interval(smoothSeconds, kinds))
+            val mode = preferences.getString(InteractiveRate.KEY, "balanced") ?: "balanced"
+            setInteractiveUpdateRateMS(InteractiveRate.interval(smoothSeconds, kinds, mode))
         }
 
         private val cap = object : Painter.Capacity {

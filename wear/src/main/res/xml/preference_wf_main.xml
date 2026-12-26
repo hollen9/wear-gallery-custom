@@ -11,6 +11,14 @@
         app:title="@string/wf_preference_dim" />
 
     <me.chenhe.wearvision.preference.ListPreference
+        app:defaultValue="balanced"
+        app:entries="@array/wf_power_mode_entries"
+        app:entryValues="@array/wf_power_mode_values"
+        app:key="watchface_power_mode"
+        app:title="@string/wf_power_mode"
+        app:useSimpleSummaryProvider="true" />
+
+    <me.chenhe.wearvision.preference.ListPreference
         app:defaultValue="30"
         app:entries="@array/wf_aod_brightness_entries"
         app:entryValues="@array/wf_aod_brightness_values"

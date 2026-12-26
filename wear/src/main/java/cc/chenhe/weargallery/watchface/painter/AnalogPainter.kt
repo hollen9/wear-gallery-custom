@@ -28,6 +28,7 @@ import android.text.TextPaint
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import cc.chenhe.weargallery.watchface.ElementFont
+import cc.chenhe.weargallery.watchface.InteractiveRate
 import cc.chenhe.weargallery.watchface.ZoneHand
 import cc.chenhe.weargallery.watchface.ZoneHands
 import kotlinx.coroutines.Dispatchers
@@ -102,6 +103,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
 
     // Cached customization, reloaded whenever a related preference changes.
     private var zoneHands = emptyList<ZoneHand>()
+    private var stepSecond = false
     private var hourColorPref = "auto"
     private var minuteColorPref = "auto"
     private var secondColorPref = "auto"
@@ -136,7 +138,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
 
     private val preferenceListener =
         SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key in AnalogPrefs.ALL) {
+            if (key in AnalogPrefs.ALL || key == InteractiveRate.KEY) {
                 loadPrefs()
                 requestRedraw()
             }
@@ -149,6 +151,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
 
     private fun loadPrefs() {
         zoneHands = ZoneHands.read(context).filter { it.enabled }
+        stepSecond = preferences.getString(InteractiveRate.KEY, "balanced") == "eco"
         hourColorPref = preferences.getString(AnalogPrefs.HOUR_COLOR, "auto") ?: "auto"
         minuteColorPref = preferences.getString(AnalogPrefs.MINUTE_COLOR, "auto") ?: "auto"
         secondColorPref = preferences.getString(AnalogPrefs.SECOND_COLOR, "auto") ?: "auto"
@@ -215,8 +218,8 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
         drawTicks(canvas)
         drawZoneHands(canvas)
 
-        val seconds: Float =
-            calendar.get(Calendar.SECOND) + calendar.get(Calendar.MILLISECOND) / 1000f
+        val seconds: Float = calendar.get(Calendar.SECOND) +
+            if (stepSecond) 0f else calendar.get(Calendar.MILLISECOND) / 1000f
         val secondsRotation = seconds * 6f
         val minutesRotation: Float = calendar.get(Calendar.MINUTE) * 6f
         val hourHandOffset: Float = calendar.get(Calendar.MINUTE) / 2f
