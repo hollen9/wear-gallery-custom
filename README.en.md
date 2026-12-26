@@ -1,5 +1,7 @@
 # Wear Gallery Custom
 
+[Installation and setup guide](docs/INSTALL.md)
+
 [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Legacy README](README-LEGACY.md)
 
 A fork by Hollen9 of [ichenhe/wear-gallery](https://github.com/ichenhe/wear-gallery), modified 2026-12-23. The original README is kept in [README-LEGACY.md](README-LEGACY.md).

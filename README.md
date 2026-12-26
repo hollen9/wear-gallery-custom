@@ -1,5 +1,7 @@
 # Wear Gallery Custom（腕間圖庫 Custom）
 
+[安裝與使用圖文指南](docs/INSTALL.md)
+
 [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [ภาษาไทย](README.th.md) · [Legacy README](README-LEGACY.md)
 
 Hollen9 修改自 [ichenhe/wear-gallery](https://github.com/ichenhe/wear-gallery) 的 fork，2026-12-23 修改。原作者的 README 保留在 [README-LEGACY.md](README-LEGACY.md)。
