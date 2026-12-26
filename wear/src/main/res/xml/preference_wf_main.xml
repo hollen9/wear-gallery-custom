@@ -44,6 +44,12 @@
         app:title="@string/wf_elements_editor" />
 
 
+    <Preference
+        app:key="analog_zone_hands"
+        app:icon="@drawable/ic_pref_wf_type"
+        app:isPreferenceVisible="false"
+        app:title="@string/wf_zones" />
+
     <me.chenhe.wearvision.preference.ListPreference
         app:defaultValue="auto"
         app:entries="@array/wf_analog_color_entries"

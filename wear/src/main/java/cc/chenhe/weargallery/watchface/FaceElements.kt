@@ -49,8 +49,15 @@ data class FaceElement(
     val text: String = "",
     val showInAmbient: Boolean = true,
     /** Complication slot for this instance; each element can pick its own source. */
-    val slotId: Int? = kind.complicationId
-)
+    val slotId: Int? = kind.complicationId,
+    /** The end time stays in text to preserve existing layouts. */
+    val dailyReset: Boolean = false,
+    val dailyStart: Int = 0
+) {
+    internal val countdown = if (kind == ElementKind.COUNTDOWN) {
+        Countdown(dailyStart.takeIf { dailyReset }, Countdown.parseTime(text) ?: 18 * 60)
+    } else null
+}
 
 object FaceElements {
     const val KEY = "watchface_elements_v1"
@@ -63,7 +70,8 @@ object FaceElements {
 
     fun write(context: Context, elements: List<FaceElement>?) {
         val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-        if (elements.isNullOrEmpty()) editor.remove(KEY) else editor.putString(KEY, encode(elements))
+        // An empty custom layout is intentional. Only "Use original layout" restores legacy time.
+        if (elements == null) editor.remove(KEY) else editor.putString(KEY, encode(elements))
         editor.apply()
     }
 
@@ -96,6 +104,10 @@ object FaceElements {
                 put("font", element.font.name); put("text", element.text)
                 put("ambient", element.showInAmbient)
                 element.slotId?.let { put("slot", it) }
+                if (element.kind == ElementKind.COUNTDOWN) {
+                    put("dailyReset", element.dailyReset)
+                    put("dailyStart", element.dailyStart)
+                }
             })
         }
     }.toString()
@@ -114,6 +126,8 @@ object FaceElements {
                     font = ElementFont.values().find { it.name == entry.optString("font") } ?: ElementFont.SANS,
                     text = entry.optString("text").take(200),
                     showInAmbient = entry.optBoolean("ambient", true),
+                    dailyReset = entry.optBoolean("dailyReset", false),
+                    dailyStart = entry.optInt("dailyStart", 0).takeIf { it in 0..1439 } ?: 0,
                     slotId = if (entry.has("slot")) entry.optInt("slot") else ElementKind.valueOf(entry.getString("kind")).complicationId
                 )
             }.getOrNull()

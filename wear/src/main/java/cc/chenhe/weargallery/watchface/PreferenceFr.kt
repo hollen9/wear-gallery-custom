@@ -101,7 +101,7 @@ class PreferenceFr : PreferenceFragmentCompat() {
         textPreference = requireNotNull(findPreference("preference_watchface_text"))
         textColorPreference = requireNotNull(findPreference("preference_watchface_text_color"))
         analogPreferences = listOf(
-            "analog_hour_color", "analog_minute_color", "analog_second_color",
+            "analog_zone_hands", "analog_hour_color", "analog_minute_color", "analog_second_color",
             "analog_hour_width", "analog_minute_width", "analog_second_width",
             "analog_hand_cap", "analog_show_second", "analog_show_ticks",
             "analog_tick_color", "analog_tick_style", "analog_tick_length",
@@ -172,6 +172,9 @@ class PreferenceFr : PreferenceFragmentCompat() {
 
     override fun onPreferenceTreeClick(preference: Preference?): Boolean {
         when (preference?.key) {
+            "analog_zone_hands" -> {
+                startActivity(Intent(requireContext(), ZoneHandsAty::class.java))
+            }
             "watchface_elements_editor" -> {
                 startActivity(Intent(requireContext(), ElementsEditorAty::class.java))
             }

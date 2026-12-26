@@ -28,6 +28,8 @@ import android.text.TextPaint
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import cc.chenhe.weargallery.watchface.ElementFont
+import cc.chenhe.weargallery.watchface.ZoneHand
+import cc.chenhe.weargallery.watchface.ZoneHands
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.*
@@ -60,12 +62,27 @@ object AnalogPrefs {
     const val DETAIL_TICK_WIDTH = "analog_detail_tick_width"
     const val DETAIL_TICK_DOT_SIZE = "analog_detail_tick_dot_size"
     val ALL = setOf(
-        HOUR_COLOR, MINUTE_COLOR, SECOND_COLOR, HOUR_WIDTH, MINUTE_WIDTH,
+        ZoneHands.KEY, HOUR_COLOR, MINUTE_COLOR, SECOND_COLOR, HOUR_WIDTH, MINUTE_WIDTH,
         SECOND_WIDTH, HAND_CAP, SHOW_SECOND, SHOW_TICKS, SHOW_DETAIL_TICKS,
         TICK_COLOR, TICK_STYLE, TICK_LENGTH, TICK_WIDTH, TICK_DOT_SIZE,
         TICK_NUMBER_SIZE, TICK_NUMBER_FONT, DETAIL_TICK_STYLE,
         DETAIL_TICK_LENGTH, DETAIL_TICK_WIDTH, DETAIL_TICK_DOT_SIZE
     )
+}
+
+/** Resolve a color preference; "auto" keeps the Palette-derived color. */
+internal fun resolveHandColor(pref: String, autoColor: Int): Int = when (pref) {
+    "white" -> Color.WHITE
+    "pink" -> Color.rgb(255, 105, 180)
+    "red" -> Color.RED
+    "orange" -> Color.rgb(255, 140, 0)
+    "yellow" -> Color.YELLOW
+    "green" -> Color.rgb(0, 200, 83)
+    "cyan" -> Color.CYAN
+    "blue" -> Color.rgb(41, 121, 255)
+    "purple" -> Color.rgb(170, 0, 255)
+    "black" -> Color.BLACK
+    else -> autoColor
 }
 
 class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean = true) :
@@ -84,6 +101,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
     private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
 
     // Cached customization, reloaded whenever a related preference changes.
+    private var zoneHands = emptyList<ZoneHand>()
     private var hourColorPref = "auto"
     private var minuteColorPref = "auto"
     private var secondColorPref = "auto"
@@ -130,6 +148,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
             ?.takeIf { it in min..max } ?: default
 
     private fun loadPrefs() {
+        zoneHands = ZoneHands.read(context).filter { it.enabled }
         hourColorPref = preferences.getString(AnalogPrefs.HOUR_COLOR, "auto") ?: "auto"
         minuteColorPref = preferences.getString(AnalogPrefs.MINUTE_COLOR, "auto") ?: "auto"
         secondColorPref = preferences.getString(AnalogPrefs.SECOND_COLOR, "auto") ?: "auto"
@@ -158,22 +177,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
 
     /** Tick color; "auto" follows the resolved minute hand color. */
     private val tickColor: Int
-        get() = resolveColor(tickColorPref, resolveColor(minuteColorPref, handColor))
-
-    /** Resolve a color preference; "auto" keeps the Palette-derived color. */
-    private fun resolveColor(pref: String, autoColor: Int): Int = when (pref) {
-        "white" -> Color.WHITE
-        "pink" -> Color.rgb(255, 105, 180)
-        "red" -> Color.RED
-        "orange" -> Color.rgb(255, 140, 0)
-        "yellow" -> Color.YELLOW
-        "green" -> Color.rgb(0, 200, 83)
-        "cyan" -> Color.CYAN
-        "blue" -> Color.rgb(41, 121, 255)
-        "purple" -> Color.rgb(170, 0, 255)
-        "black" -> Color.BLACK
-        else -> autoColor
-    }
+        get() = resolveHandColor(tickColorPref, resolveHandColor(minuteColorPref, handColor))
 
     override fun onCreate() {
         super.onCreate()
@@ -209,6 +213,7 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
         overlay.onDraw(canvas, bounds)
 
         drawTicks(canvas)
+        drawZoneHands(canvas)
 
         val seconds: Float =
             calendar.get(Calendar.SECOND) + calendar.get(Calendar.MILLISECOND) / 1000f
@@ -234,6 +239,27 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
 
         // Center dot last, above every hand.
         canvas.drawCircle(centerX, centerY, CENTER_GAP_AND_CIRCLE_RADIUS, centerPaint)
+    }
+
+    private fun drawZoneHands(canvas: Canvas) {
+        if (zoneHands.isEmpty()) return
+        val instant = calendar.timeInMillis
+        // Most zones share the local minute angle. Stagger the tips and paint the
+        // longest ones first so each color remains visible even when they align.
+        zoneHands.forEachIndexed { index, hand ->
+            val extension = 1f - index.toFloat() / zoneHands.size
+            val minutes = hand.dialMinutes(instant)
+            val color = resolveHandColor(hand.color, handColor)
+            canvas.save()
+            val hourAngle = minutes * 0.5f
+            canvas.rotate(hourAngle, centerX, centerY)
+            drawHand(canvas, hourHandLength + centerX * 0.18f * extension, handPaint(color, hourWidth), hourWidth)
+            if (hand.showMinute) {
+                canvas.rotate(minutes % 60 * 6f - hourAngle, centerX, centerY)
+                drawHand(canvas, minuteHandLength + centerX * 0.11f * extension, handPaint(color, minuteWidth), minuteWidth)
+            }
+            canvas.restore()
+        }
     }
 
     private fun drawTicks(canvas: Canvas) {
@@ -336,13 +362,13 @@ class AnalogPainter(context: Context, capacity: Capacity, observeConfig: Boolean
     }
 
     private val hourPaint: Paint
-        get() = handPaint(resolveColor(hourColorPref, handColor), hourWidth)
+        get() = handPaint(resolveHandColor(hourColorPref, handColor), hourWidth)
 
     private val minutePaint: Paint
-        get() = handPaint(resolveColor(minuteColorPref, handColor), minuteWidth)
+        get() = handPaint(resolveHandColor(minuteColorPref, handColor), minuteWidth)
 
     private val secondPaint: Paint
-        get() = handPaint(resolveColor(secondColorPref, handHighlightColor), secondWidth)
+        get() = handPaint(resolveHandColor(secondColorPref, handHighlightColor), secondWidth)
 
     private fun tickLinePaint(width: Float): Paint = paint.apply {
         resetWithAntiAlias()

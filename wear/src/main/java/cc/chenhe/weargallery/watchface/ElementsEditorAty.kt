@@ -11,6 +11,7 @@ import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +30,12 @@ class ElementsEditorAty : AppCompatActivity() {
     private lateinit var preview: Preview
     private lateinit var selection: Button
     private lateinit var controls: LinearLayout
+    private lateinit var showSeconds: CheckBox
+    private lateinit var countdownControls: LinearLayout
+    private lateinit var dailySwitch: CheckBox
+    private lateinit var startButton: Button
+    private lateinit var endButton: Button
+    private lateinit var countdownHelp: TextView
     private lateinit var sourceButton: Button
     private lateinit var textButton: Button
     private lateinit var ambientButton: Button
@@ -64,25 +71,34 @@ class ElementsEditorAty : AppCompatActivity() {
         selection = button(R.string.wf_element_select) { chooseElement() }.also(content::addView)
         controls = column().also(content::addView)
         controls.addView(button(R.string.wf_element_position) { editPosition() })
+        controls.addView(button(R.string.wf_element_delete) { confirmDelete() })
+        showSeconds = CheckBox(this).apply {
+            setText(R.string.wf_clock_seconds)
+            setOnClickListener {
+                changeSelected { it.copy(kind = if (isChecked) ElementKind.TIME_SECONDS else ElementKind.TIME) }
+            }
+        }.also(controls::addView)
         controls.addView(button(R.string.wf_element_size) { editSize() })
         controls.addView(button(R.string.wf_element_color) { editColor() })
         controls.addView(button(R.string.wf_element_font) { editFont() })
         textButton = button(R.string.wf_element_edit_text) { editText() }.also(controls::addView)
+        countdownControls = column().also(controls::addView)
+        dailySwitch = CheckBox(this).apply {
+            setText(R.string.wf_daily)
+            setOnClickListener {
+                changeSelected { it.copy(dailyReset = isChecked) }
+            }
+        }.also(countdownControls::addView)
+        startButton = button(R.string.wf_start_time) { pickTime(true) }.also(countdownControls::addView)
+        endButton = button(R.string.wf_end_time) { pickTime(false) }.also(countdownControls::addView)
+        countdownHelp = TextView(this).apply {
+            gravity = Gravity.CENTER
+            textSize = 12f
+        }.also(countdownControls::addView)
         sourceButton = button(R.string.wf_element_source) { chooseSource() }.also(controls::addView)
         ambientButton = button(R.string.wf_element_hide_aod) {
             changeSelected { it.copy(showInAmbient = !it.showInAmbient) }
         }.also(controls::addView)
-        controls.addView(button(R.string.wf_element_delete) {
-            val target = selected ?: return@button
-            AlertDialog.Builder(this)
-                .setMessage(getString(R.string.wf_element_delete_confirm, getString(target.kind.label)))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok) { _, _ ->
-                    elements = elements.filterNot { it.id == target.id }
-                    selectedId = elements.lastOrNull()?.id
-                    save()
-                }.show()
-        })
         content.addView(button(R.string.wf_elements_legacy) {
             AlertDialog.Builder(this).setMessage(R.string.wf_elements_legacy_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -126,12 +142,19 @@ class ElementsEditorAty : AppCompatActivity() {
         selection.text = element?.let { getString(R.string.wf_element_selected, getString(it.kind.label)) }
             ?: getString(R.string.wf_element_select)
         controls.visibility = if (element == null) View.GONE else View.VISIBLE
-        textButton.visibility = if (element?.kind == ElementKind.TEXT ||
-            element?.kind == ElementKind.COUNTDOWN) View.VISIBLE else View.GONE
-        textButton.setText(
-            if (element?.kind == ElementKind.COUNTDOWN) R.string.wf_element_countdown_target
-            else R.string.wf_element_edit_text
-        )
+        showSeconds.visibility = if (element?.kind == ElementKind.TIME ||
+            element?.kind == ElementKind.TIME_SECONDS) View.VISIBLE else View.GONE
+        showSeconds.isChecked = element?.kind == ElementKind.TIME_SECONDS
+        textButton.visibility = if (element?.kind == ElementKind.TEXT) View.VISIBLE else View.GONE
+        countdownControls.visibility = if (element?.kind == ElementKind.COUNTDOWN) View.VISIBLE else View.GONE
+        if (element?.kind == ElementKind.COUNTDOWN) {
+            dailySwitch.isChecked = element.dailyReset
+            startButton.visibility = if (element.dailyReset) View.VISIBLE else View.GONE
+            startButton.text = getString(R.string.wf_start_time, Countdown.clockText(element.dailyStart))
+            val end = Countdown.parseTime(element.text) ?: 18 * 60
+            endButton.text = getString(R.string.wf_end_time, Countdown.clockText(end))
+            countdownHelp.setText(if (element.dailyReset) R.string.wf_daily_help else R.string.wf_target_help)
+        }
         sourceButton.visibility = if (element?.slotId != null) View.VISIBLE else View.GONE
         ambientButton.setText(if (element?.showInAmbient == true) R.string.wf_element_hide_aod else R.string.wf_element_show_aod)
     }
@@ -145,12 +168,17 @@ class ElementsEditorAty : AppCompatActivity() {
         choiceDialog(R.string.wf_element_add, kinds.map { getString(it.label) }.toTypedArray(), -1) { index ->
                 val kind = kinds[index]
                 val element = FaceElement(kind = kind, y = (0.35f + elements.size * 0.09f).coerceAtMost(0.8f),
-                    size = if (kind == ElementKind.TIME) 0.16f else 0.08f,
+                    size = when (kind) {
+                        ElementKind.TIME -> 0.16f
+                        ElementKind.TIME_SECONDS -> 0.12f
+                        else -> 0.08f
+                    },
                     text = when (kind) {
                         ElementKind.TEXT -> getString(R.string.wf_element_text)
-                        ElementKind.COUNTDOWN -> "18:00"
+                        ElementKind.COUNTDOWN -> "00:00"
                         else -> ""
                     },
+                    dailyReset = kind == ElementKind.COUNTDOWN,
                     slotId = kind.complicationId?.let {
                         (elements.mapNotNull { e -> e.slotId }.maxOrNull() ?: 103) + 1
                     })
@@ -189,14 +217,32 @@ class ElementsEditorAty : AppCompatActivity() {
         addSlider(content, R.string.wf_element_y, (element.y * 100).roundToInt(), 0, 100) {
             changeSelected(persist = false) { old -> old.copy(y = it / 100f) }
         }
-        sliderDialog(R.string.wf_element_position, content)
+        sliderDialog(R.string.wf_element_position, content, allowDelete = true)
     }
 
-    private fun sliderDialog(title: Int, content: LinearLayout) {
+    private fun confirmDelete() {
+        val target = selected ?: return
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.wf_element_delete_confirm, getString(target.kind.label)))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                elements = elements.filterNot { it.id == target.id }
+                selectedId = elements.lastOrNull()?.id
+                save()
+            }.show()
+    }
+
+    private fun sliderDialog(title: Int, content: LinearLayout, allowDelete: Boolean = false) {
         content.setPadding(dp(16), 0, dp(16), 0)
         WearDialog(this).apply {
             setTitle(title)
             setView(content)
+            if (allowDelete) {
+                setNegativeButtonIcon(R.drawable.ic_local_image_delete) { dialog, _ ->
+                    dialog.dismiss()
+                    confirmDelete()
+                }
+            }
             setPositiveButtonIcon(R.drawable.ic_dialog_confirm) { dialog, _ -> dialog.dismiss() }
         }.show()
     }
@@ -261,39 +307,39 @@ class ElementsEditorAty : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun pickTime(start: Boolean) {
+        val element = selected ?: return
+        val value = if (start) element.dailyStart else Countdown.parseTime(element.text) ?: 18 * 60
+        fun wheel(limit: Int, initial: Int) = NumberPicker(this).apply {
+            minValue = 0
+            maxValue = limit
+            setFormatter { number -> number.toString().padStart(2, '0') }
+            this.value = initial
+            descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        }
+        val hours = wheel(23, value / 60)
+        val minutes = wheel(59, value % 60)
+        val row = LinearLayout(this).apply {
+            gravity = Gravity.CENTER
+            addView(hours)
+            addView(TextView(context).apply { text = ":" })
+            addView(minutes)
+        }
+        WearDialog(this).apply {
+            setTitle(if (start) R.string.wf_start_label else R.string.wf_end_label)
+            setView(row)
+            setPositiveButtonIcon(R.drawable.ic_dialog_confirm) { dialog, _ ->
+                val result = hours.value * 60 + minutes.value
+                changeSelected {
+                    if (start) it.copy(dailyStart = result) else it.copy(text = Countdown.clockText(result))
+                }
+                dialog.dismiss()
+            }
+        }.show()
+    }
+
     private fun editText() {
         val element = selected ?: return
-        if (element.kind == ElementKind.COUNTDOWN) {
-            val input = EditText(this).apply {
-                inputType = InputType.TYPE_CLASS_DATETIME or InputType.TYPE_DATETIME_VARIATION_TIME
-                setSingleLine()
-                hint = "18:00"
-                setText(element.text.ifBlank { "18:00" })
-            }
-            val dialog = AlertDialog.Builder(this)
-                .setTitle(R.string.wf_element_countdown_target).setView(input)
-                .setMessage(R.string.wf_element_countdown_hint)
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, null).create()
-            dialog.setOnShowListener {
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                    val value = input.text.toString().trim()
-                    val match = Regex("^(\\d{1,2}):(\\d{2})$").matchEntire(value)
-                    val hour = match?.groupValues?.get(1)?.toIntOrNull()
-                    val minute = match?.groupValues?.get(2)?.toIntOrNull()
-                    if (hour == null || minute == null || hour !in 0..23 || minute !in 0..59) {
-                        input.error = getString(R.string.wf_element_countdown_hint)
-                    } else {
-                        changeSelected {
-                            it.copy(text = String.format(java.util.Locale.US, "%02d:%02d", hour, minute))
-                        }
-                        dialog.dismiss()
-                    }
-                }
-            }
-            dialog.show()
-            return
-        }
         val input = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             setText(element.text)

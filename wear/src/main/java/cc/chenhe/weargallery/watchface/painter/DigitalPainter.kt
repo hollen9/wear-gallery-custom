@@ -204,16 +204,11 @@ class DigitalPainter(
 
     private fun drawElement(canvas: Canvas, element: FaceElement, ghost: Boolean) {
         val text = when (element.kind) {
-            ElementKind.TIME -> tagParser.parseString("{h}{colon}{m}").orEmpty()
-            ElementKind.TIME_SECONDS -> if (isInAmbientMode) {
-                // Seconds would freeze in ambient (minute updates): show HH:mm only.
-                tagParser.parseString("{h}{colon}{m}").orEmpty()
-            } else {
-                String.format(
-                    Locale.US, "%02d:%02d:%02d",
-                    calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE),
-                    calendar.get(Calendar.SECOND)
-                )
+            ElementKind.TIME, ElementKind.TIME_SECONDS -> {
+                val time = tagParser.parseString("{h}{colon}{m}").orEmpty()
+                if (element.kind == ElementKind.TIME_SECONDS && !isInAmbientMode) {
+                    "$time:" + getLeadingZero(calendar.get(Calendar.SECOND))
+                } else time
             }
             ElementKind.HOUR -> tagParser.parseString(TIME_TAG_HOUR).orEmpty()
             ElementKind.MINUTE -> tagParser.parseString(TIME_TAG_MIN).orEmpty()
@@ -227,7 +222,7 @@ class DigitalPainter(
                 Locale.getDefault(), "%d/%d",
                 calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH)
             )
-            ElementKind.COUNTDOWN -> countdownText(element.text)
+            ElementKind.COUNTDOWN -> requireNotNull(element.countdown).text(calendar, isInAmbientMode)
             ElementKind.ALARM -> nextAlarmText()
             ElementKind.TEXT -> tagParser.parseString(element.text).orEmpty()
             else -> FaceData.text(context, element, calendar)
@@ -257,28 +252,6 @@ class DigitalPainter(
         canvas.translate(left, top)
         layout.draw(canvas)
         canvas.restore()
-    }
-
-    /** Remaining time until today's HH:mm target; "+" prefix once it has passed. */
-    private fun countdownText(target: String): String {
-        val match = Regex("""^(\d{1,2}):(\d{2})$""").matchEntire(target.trim())
-        val hour = match?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 0..23 } ?: 18
-        val minute = match?.groupValues?.get(2)?.toIntOrNull()?.takeIf { it in 0..59 } ?: 0
-        val goal = (calendar.clone() as Calendar).apply {
-            set(Calendar.HOUR_OF_DAY, hour)
-            set(Calendar.MINUTE, minute)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        val diffSeconds = (goal.timeInMillis - calendar.timeInMillis) / 1000
-        val abs = kotlin.math.abs(diffSeconds)
-        // Ambient updates once a minute: drop seconds so they do not look frozen.
-        val body = if (isInAmbientMode) {
-            String.format(Locale.US, "%d:%02d", abs / 3600, (abs % 3600) / 60)
-        } else {
-            String.format(Locale.US, "%d:%02d:%02d", abs / 3600, (abs % 3600) / 60, abs % 60)
-        }
-        return if (diffSeconds < 0) "+$body" else body
     }
 
     private fun nextAlarmText(): String {

@@ -47,6 +47,7 @@
         <activity
             android:name=".ui.IntroduceAty"
             android:launchMode="singleTop" />
+        <activity android:name=".watchface.ZoneHandsAty" android:exported="false" />
         <activity android:name=".watchface.ElementsEditorAty" android:exported="false" />
         <activity android:name="android.support.wearable.complications.ComplicationHelperActivity" android:exported="false" />
         <activity
